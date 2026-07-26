@@ -1,0 +1,868 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://scripts/dock/dock_hub_controller.gd" id="1_hub"]
+[ext_resource type="Script" path="res://scripts/presentation/camera_transition_controller.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/presentation/world_hover_feedback_3d.gd" id="3_hover"]
+[ext_resource type="Script" path="res://scripts/dock/dock_ambient_motion_3d.gd" id="4_motion"]
+[ext_resource type="Script" path="res://scripts/dock/dock_shop_presenter.gd" id="5_shop_presenter"]
+[ext_resource type="Resource" path="res://data/demo_strategy_catalog.tres" id="6_strategy_catalog"]
+[ext_resource type="Script" path="res://scripts/presentation/fish_model_host_3d.gd" id="7_fish_host"]
+[ext_resource type="Script" path="res://scripts/presentation/world_space_info_display_3d.gd" id="8_info_display"]
+[ext_resource type="Script" path="res://scripts/dock/warehouse_presenter.gd" id="9_warehouse_presenter"]
+[ext_resource type="Resource" path="res://data/demo_fish_presentation_catalog.tres" id="10_fish_catalog"]
+[ext_resource type="Script" path="res://scripts/presentation/world_confirmation_feedback_3d.gd" id="11_confirmation"]
+
+[sub_resource type="StandardMaterial3D" id="Material_wood"]
+albedo_color = Color(0.46, 0.25, 0.11, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Material_dark_wood"]
+albedo_color = Color(0.21, 0.11, 0.055, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Material_water"]
+albedo_color = Color(0.08, 0.38, 0.56, 0.82)
+metallic = 0.08
+roughness = 0.24
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="Material_warehouse"]
+albedo_color = Color(0.38, 0.58, 0.55, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Material_shop"]
+albedo_color = Color(0.82, 0.45, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Material_map"]
+albedo_color = Color(0.88, 0.74, 0.42, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Material_rod_steady"]
+albedo_color = Color(0.31, 0.67, 0.76, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Material_rod_responsive"]
+albedo_color = Color(0.92, 0.38, 0.28, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Material_accent"]
+albedo_color = Color(1, 0.78, 0.24, 1)
+emission_enabled = true
+emission = Color(0.36, 0.19, 0.03, 1)
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="Shape_warehouse"]
+size = Vector3(5.2, 3.8, 4.0)
+
+[sub_resource type="BoxShape3D" id="Shape_shop"]
+size = Vector3(5.2, 3.8, 4.0)
+
+[sub_resource type="BoxShape3D" id="Shape_map"]
+size = Vector3(4.2, 3.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_canoe"]
+size = Vector3(4.2, 1.8, 5.0)
+
+[sub_resource type="BoxShape3D" id="Shape_return"]
+size = Vector3(1.0, 1.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="Shape_rod_purchase"]
+size = Vector3(0.75, 3.15, 0.75)
+
+[node name="DockHub" type="Node3D"]
+script = ExtResource("1_hub")
+camera_controller_path = NodePath("CameraTransition")
+controlled_camera_path = NodePath("HubCamera")
+overview_anchor_path = NodePath("CameraAnchors/Overview")
+map_anchor_path = NodePath("CameraAnchors/Map")
+warehouse_anchor_path = NodePath("CameraAnchors/Warehouse")
+shop_anchor_path = NodePath("CameraAnchors/Shop")
+canoe_anchor_path = NodePath("CameraAnchors/Canoe")
+map_return_path = NodePath("World/MapSign/ReturnTarget")
+warehouse_return_path = NodePath("World/Warehouse/ReturnTarget")
+shop_return_path = NodePath("World/Shop/ReturnTarget")
+canoe_return_path = NodePath("World/Canoe/ReturnTarget")
+boarding_target_path = NodePath("World/Canoe/BoardingTarget")
+primary_target_paths = Array[NodePath]([NodePath("World/Warehouse/InteractionArea"), NodePath("World/Shop/InteractionArea"), NodePath("World/MapSign/InteractionArea"), NodePath("World/Canoe/InteractionArea")])
+
+[node name="HubCamera" type="Camera3D" parent="."]
+position = Vector3(0, 4.8, 12)
+current = true
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -28, 0)
+light_color = Color(1, 0.91, 0.78, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 5.5, 1.5)
+light_color = Color(0.56, 0.72, 1, 1)
+light_energy = 3.2
+omni_range = 18.0
+
+[node name="CameraTransition" type="Node" parent="."]
+script = ExtResource("2_camera")
+camera_path = NodePath("../HubCamera")
+transition_seconds = 0.6
+
+[node name="CameraAnchors" type="Node3D" parent="."]
+
+[node name="Overview" type="Marker3D" parent="CameraAnchors"]
+position = Vector3(0, 4.8, 12)
+
+[node name="Map" type="Marker3D" parent="CameraAnchors"]
+position = Vector3(-4.8, 2.2, 5)
+rotation_degrees = Vector3(-27, 8, 0)
+
+[node name="Warehouse" type="Marker3D" parent="CameraAnchors"]
+position = Vector3(-3, 2.4, 0.5)
+rotation_degrees = Vector3(-32, 25, 0)
+
+[node name="Shop" type="Marker3D" parent="CameraAnchors"]
+position = Vector3(3, 2.4, 0.5)
+rotation_degrees = Vector3(-32, -25, 0)
+
+[node name="Canoe" type="Marker3D" parent="CameraAnchors"]
+position = Vector3(0, 2.3, -5)
+rotation_degrees = Vector3(-25, -10, 0)
+
+[node name="Boarding" type="Marker3D" parent="CameraAnchors"]
+position = Vector3(0, 1.55, -8.7)
+rotation_degrees = Vector3(-10, 0, 0)
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="DockDeck" type="CSGBox3D" parent="World"]
+position = Vector3(0, -0.15, -2)
+size = Vector3(3.2, 0.3, 18)
+material = SubResource("Material_wood")
+
+[node name="DeckLeftRail" type="CSGBox3D" parent="World/DockDeck"]
+position = Vector3(-1.5, 0.55, 0)
+size = Vector3(0.16, 1.1, 17.5)
+material = SubResource("Material_dark_wood")
+
+[node name="DeckRightRail" type="CSGBox3D" parent="World/DockDeck"]
+position = Vector3(1.5, 0.55, 0)
+size = Vector3(0.16, 1.1, 17.5)
+material = SubResource("Material_dark_wood")
+
+[node name="Water" type="CSGBox3D" parent="World"]
+position = Vector3(0, -0.5, -8)
+size = Vector3(28, 0.5, 14)
+material = SubResource("Material_water")
+
+[node name="Warehouse" type="Node3D" parent="World"]
+position = Vector3(-5, 0, -3)
+
+[node name="MotionRoot" type="Node3D" parent="World/Warehouse"]
+
+[node name="HoverRoot" type="Node3D" parent="World/Warehouse/MotionRoot"]
+
+[node name="Floor" type="CSGBox3D" parent="World/Warehouse/MotionRoot/HoverRoot"]
+position = Vector3(0, 0.1, 0)
+size = Vector3(4.6, 0.2, 3.4)
+material = SubResource("Material_warehouse")
+
+[node name="BackWall" type="CSGBox3D" parent="World/Warehouse/MotionRoot/HoverRoot"]
+position = Vector3(0, 1.5, -1.55)
+size = Vector3(4.6, 3, 0.24)
+material = SubResource("Material_warehouse")
+
+[node name="LeftPost" type="CSGBox3D" parent="World/Warehouse/MotionRoot/HoverRoot"]
+position = Vector3(-2.1, 1.5, 1.35)
+size = Vector3(0.25, 3, 0.25)
+material = SubResource("Material_dark_wood")
+
+[node name="RightPost" type="CSGBox3D" parent="World/Warehouse/MotionRoot/HoverRoot"]
+position = Vector3(2.1, 1.5, 1.35)
+size = Vector3(0.25, 3, 0.25)
+material = SubResource("Material_dark_wood")
+
+[node name="Roof" type="CSGBox3D" parent="World/Warehouse/MotionRoot/HoverRoot"]
+position = Vector3(0, 3.05, -0.05)
+rotation_degrees = Vector3(0, 0, -4)
+size = Vector3(5, 0.28, 3.8)
+material = SubResource("Material_dark_wood")
+
+[node name="EmptyDisplay" type="Node3D" parent="World/Warehouse"]
+visible = true
+
+[node name="EmptyShelf" type="CSGBox3D" parent="World/Warehouse/EmptyDisplay"]
+position = Vector3(0, 0.65, -0.9)
+size = Vector3(3.1, 0.18, 0.8)
+material = SubResource("Material_wood")
+
+[node name="EmptyBack" type="CSGBox3D" parent="World/Warehouse/EmptyDisplay"]
+position = Vector3(0, 1.1, -1.25)
+size = Vector3(3.1, 1.1, 0.12)
+material = SubResource("Material_dark_wood")
+
+[node name="Displays" type="Node3D" parent="World/Warehouse"]
+
+[node name="Catfish" type="Node3D" parent="World/Warehouse/Displays"]
+position = Vector3(-1.1, 0.9, -0.55)
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="ModelHost" type="Node3D" parent="World/Warehouse/Displays/Catfish"]
+script = ExtResource("7_fish_host")
+catalog = ExtResource("10_fish_catalog")
+model_container_path = NodePath("ModelContainer")
+fish_id = &"catfish"
+discovered = true
+
+[node name="ModelContainer" type="Node3D" parent="World/Warehouse/Displays/Catfish/ModelHost"]
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="InfoDisplay" type="Node3D" parent="World/Warehouse/Displays/Catfish"]
+script = ExtResource("8_info_display")
+title_path = NodePath("Title")
+primary_path = NodePath("Count")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card1"), NodePath("Card2")])
+
+[node name="Title" type="Label3D" parent="World/Warehouse/Displays/Catfish/InfoDisplay"]
+position = Vector3(0, 1.45, 0.5)
+pixel_size = 0.012
+outline_size = 8
+text = "Catfish"
+font_size = 32
+
+[node name="Count" type="Label3D" parent="World/Warehouse/Displays/Catfish/InfoDisplay"]
+position = Vector3(0, -1.0, 0.5)
+pixel_size = 0.01
+outline_size = 8
+text = "0"
+font_size = 28
+
+[node name="Secondary" type="Label3D" parent="World/Warehouse/Displays/Catfish/InfoDisplay"]
+position = Vector3(0, -1.45, 0.5)
+pixel_size = 0.008
+outline_size = 8
+font_size = 24
+
+[node name="Card1" type="Label3D" parent="World/Warehouse/Displays/Catfish/InfoDisplay"]
+position = Vector3(-0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="Card2" type="Label3D" parent="World/Warehouse/Displays/Catfish/InfoDisplay"]
+position = Vector3(0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="CrucianCarp" type="Node3D" parent="World/Warehouse/Displays"]
+position = Vector3(1.1, 0.9, -0.55)
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="ModelHost" type="Node3D" parent="World/Warehouse/Displays/CrucianCarp"]
+script = ExtResource("7_fish_host")
+catalog = ExtResource("10_fish_catalog")
+model_container_path = NodePath("ModelContainer")
+fish_id = &"crucian_carp"
+discovered = true
+
+[node name="ModelContainer" type="Node3D" parent="World/Warehouse/Displays/CrucianCarp/ModelHost"]
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="InfoDisplay" type="Node3D" parent="World/Warehouse/Displays/CrucianCarp"]
+script = ExtResource("8_info_display")
+title_path = NodePath("Title")
+primary_path = NodePath("Count")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card1"), NodePath("Card2")])
+
+[node name="Title" type="Label3D" parent="World/Warehouse/Displays/CrucianCarp/InfoDisplay"]
+position = Vector3(0, 1.45, 0.5)
+pixel_size = 0.012
+outline_size = 8
+text = "Crucian Carp"
+font_size = 32
+
+[node name="Count" type="Label3D" parent="World/Warehouse/Displays/CrucianCarp/InfoDisplay"]
+position = Vector3(0, -1.0, 0.5)
+pixel_size = 0.01
+outline_size = 8
+text = "0"
+font_size = 28
+
+[node name="Secondary" type="Label3D" parent="World/Warehouse/Displays/CrucianCarp/InfoDisplay"]
+position = Vector3(0, -1.45, 0.5)
+pixel_size = 0.008
+outline_size = 8
+font_size = 24
+
+[node name="Card1" type="Label3D" parent="World/Warehouse/Displays/CrucianCarp/InfoDisplay"]
+position = Vector3(-0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="Card2" type="Label3D" parent="World/Warehouse/Displays/CrucianCarp/InfoDisplay"]
+position = Vector3(0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="Snakehead" type="Node3D" parent="World/Warehouse/Displays"]
+position = Vector3(-1.1, 2.15, -0.55)
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="ModelHost" type="Node3D" parent="World/Warehouse/Displays/Snakehead"]
+script = ExtResource("7_fish_host")
+catalog = ExtResource("10_fish_catalog")
+model_container_path = NodePath("ModelContainer")
+fish_id = &"snakehead"
+discovered = true
+
+[node name="ModelContainer" type="Node3D" parent="World/Warehouse/Displays/Snakehead/ModelHost"]
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="InfoDisplay" type="Node3D" parent="World/Warehouse/Displays/Snakehead"]
+script = ExtResource("8_info_display")
+title_path = NodePath("Title")
+primary_path = NodePath("Count")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card1"), NodePath("Card2")])
+
+[node name="Title" type="Label3D" parent="World/Warehouse/Displays/Snakehead/InfoDisplay"]
+position = Vector3(0, 1.45, 0.5)
+pixel_size = 0.012
+outline_size = 8
+text = "Snakehead"
+font_size = 32
+
+[node name="Count" type="Label3D" parent="World/Warehouse/Displays/Snakehead/InfoDisplay"]
+position = Vector3(0, -1.0, 0.5)
+pixel_size = 0.01
+outline_size = 8
+text = "0"
+font_size = 28
+
+[node name="Secondary" type="Label3D" parent="World/Warehouse/Displays/Snakehead/InfoDisplay"]
+position = Vector3(0, -1.45, 0.5)
+pixel_size = 0.008
+outline_size = 8
+font_size = 24
+
+[node name="Card1" type="Label3D" parent="World/Warehouse/Displays/Snakehead/InfoDisplay"]
+position = Vector3(-0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="Card2" type="Label3D" parent="World/Warehouse/Displays/Snakehead/InfoDisplay"]
+position = Vector3(0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="StreamTrout" type="Node3D" parent="World/Warehouse/Displays"]
+position = Vector3(1.1, 2.15, -0.55)
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="ModelHost" type="Node3D" parent="World/Warehouse/Displays/StreamTrout"]
+script = ExtResource("7_fish_host")
+catalog = ExtResource("10_fish_catalog")
+model_container_path = NodePath("ModelContainer")
+fish_id = &"stream_trout"
+discovered = true
+
+[node name="ModelContainer" type="Node3D" parent="World/Warehouse/Displays/StreamTrout/ModelHost"]
+scale = Vector3(1.4, 1.4, 1.4)
+
+[node name="InfoDisplay" type="Node3D" parent="World/Warehouse/Displays/StreamTrout"]
+script = ExtResource("8_info_display")
+title_path = NodePath("Title")
+primary_path = NodePath("Count")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card1"), NodePath("Card2")])
+
+[node name="Title" type="Label3D" parent="World/Warehouse/Displays/StreamTrout/InfoDisplay"]
+position = Vector3(0, 1.45, 0.5)
+pixel_size = 0.012
+outline_size = 8
+text = "Stream Trout"
+font_size = 32
+
+[node name="Count" type="Label3D" parent="World/Warehouse/Displays/StreamTrout/InfoDisplay"]
+position = Vector3(0, -1.0, 0.5)
+pixel_size = 0.01
+outline_size = 8
+text = "0"
+font_size = 28
+
+[node name="Secondary" type="Label3D" parent="World/Warehouse/Displays/StreamTrout/InfoDisplay"]
+position = Vector3(0, -1.45, 0.5)
+pixel_size = 0.008
+outline_size = 8
+font_size = 24
+
+[node name="Card1" type="Label3D" parent="World/Warehouse/Displays/StreamTrout/InfoDisplay"]
+position = Vector3(-0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="Card2" type="Label3D" parent="World/Warehouse/Displays/StreamTrout/InfoDisplay"]
+position = Vector3(0.45, -1.9, 0.5)
+pixel_size = 0.011
+outline_size = 8
+font_size = 30
+
+[node name="WarehousePresenter" type="Node" parent="World/Warehouse"]
+script = ExtResource("9_warehouse_presenter")
+fish_ids = Array[StringName]([&"catfish", &"crucian_carp", &"snakehead", &"stream_trout"])
+slot_root_paths = Array[NodePath]([NodePath("../Displays/Catfish"), NodePath("../Displays/CrucianCarp"), NodePath("../Displays/Snakehead"), NodePath("../Displays/StreamTrout")])
+model_host_paths = Array[NodePath]([NodePath("../Displays/Catfish/ModelHost"), NodePath("../Displays/CrucianCarp/ModelHost"), NodePath("../Displays/Snakehead/ModelHost"), NodePath("../Displays/StreamTrout/ModelHost")])
+info_display_paths = Array[NodePath]([NodePath("../Displays/Catfish/InfoDisplay"), NodePath("../Displays/CrucianCarp/InfoDisplay"), NodePath("../Displays/Snakehead/InfoDisplay"), NodePath("../Displays/StreamTrout/InfoDisplay")])
+empty_display_path = NodePath("../EmptyDisplay")
+
+[node name="BubblePresentationRoot" type="Node3D" parent="World/Warehouse"]
+
+[node name="BubbleSmall" type="CSGSphere3D" parent="World/Warehouse/BubblePresentationRoot"]
+position = Vector3(-1.25, 1.2, -0.65)
+radius = 0.12
+height = 0.24
+radial_segments = 12
+rings = 6
+material = SubResource("Material_water")
+
+[node name="BubbleMedium" type="CSGSphere3D" parent="World/Warehouse/BubblePresentationRoot"]
+position = Vector3(-0.95, 1.65, -0.7)
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+material = SubResource("Material_water")
+
+[node name="BubbleHigh" type="CSGSphere3D" parent="World/Warehouse/BubblePresentationRoot"]
+position = Vector3(-1.35, 2.15, -0.75)
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+material = SubResource("Material_water")
+
+[node name="InteractionArea" type="Area3D" parent="World/Warehouse"]
+position = Vector3(0, 1.9, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Warehouse/InteractionArea"]
+shape = SubResource("Shape_warehouse")
+
+[node name="ReturnTarget" type="Area3D" parent="World/Warehouse" groups=["dock_return_target"]]
+position = Vector3(1.65, 1.05, 2.6)
+
+[node name="VisualRoot" type="Node3D" parent="World/Warehouse/ReturnTarget"]
+
+[node name="ReturnMarker" type="CSGBox3D" parent="World/Warehouse/ReturnTarget/VisualRoot"]
+size = Vector3(0.8, 0.8, 0.25)
+material = SubResource("Material_accent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Warehouse/ReturnTarget"]
+shape = SubResource("Shape_return")
+
+[node name="HoverFeedback" type="Node3D" parent="World/Warehouse/ReturnTarget"]
+script = ExtResource("3_hover")
+target_path = NodePath("../VisualRoot")
+hover_scale = 1.1
+hover_lift = 0.05
+
+[node name="HoverFeedback" type="Node3D" parent="World/Warehouse"]
+script = ExtResource("3_hover")
+target_path = NodePath("../MotionRoot/HoverRoot")
+hover_scale = 1.03
+hover_lift = 0.04
+
+[node name="AmbientMotion" type="Node3D" parent="World/Warehouse"]
+script = ExtResource("4_motion")
+target_path = NodePath("../BubblePresentationRoot")
+bob_height = 0.06
+sway_degrees = 0.15
+cycles_per_second = 0.12
+
+[node name="Shop" type="Node3D" parent="World"]
+position = Vector3(5, 0, -3)
+
+[node name="MotionRoot" type="Node3D" parent="World/Shop"]
+
+[node name="HoverRoot" type="Node3D" parent="World/Shop/MotionRoot"]
+
+[node name="Floor" type="CSGBox3D" parent="World/Shop/MotionRoot/HoverRoot"]
+position = Vector3(0, 0.1, 0)
+size = Vector3(4.6, 0.2, 3.4)
+material = SubResource("Material_shop")
+
+[node name="BackWall" type="CSGBox3D" parent="World/Shop/MotionRoot/HoverRoot"]
+position = Vector3(0, 1.5, -1.55)
+size = Vector3(4.6, 3, 0.24)
+material = SubResource("Material_shop")
+
+[node name="LeftPost" type="CSGBox3D" parent="World/Shop/MotionRoot/HoverRoot"]
+position = Vector3(-2.1, 1.5, 1.35)
+size = Vector3(0.25, 3, 0.25)
+material = SubResource("Material_dark_wood")
+
+[node name="RightPost" type="CSGBox3D" parent="World/Shop/MotionRoot/HoverRoot"]
+position = Vector3(2.1, 1.5, 1.35)
+size = Vector3(0.25, 3, 0.25)
+material = SubResource("Material_dark_wood")
+
+[node name="Roof" type="CSGBox3D" parent="World/Shop/MotionRoot/HoverRoot"]
+position = Vector3(0, 3.05, -0.05)
+rotation_degrees = Vector3(0, 0, 4)
+size = Vector3(5, 0.28, 3.8)
+material = SubResource("Material_dark_wood")
+
+[node name="RodDisplays" type="Node3D" parent="World/Shop"]
+
+[node name="SteadyRod" type="Node3D" parent="World/Shop/RodDisplays"]
+position = Vector3(0.55, 1.35, -0.4)
+rotation_degrees = Vector3(0, 0, -12)
+
+[node name="Rod" type="CSGCylinder3D" parent="World/Shop/RodDisplays/SteadyRod"]
+radius = 0.07
+height = 2.5
+sides = 10
+material = SubResource("Material_rod_steady")
+
+[node name="Grip" type="CSGCylinder3D" parent="World/Shop/RodDisplays/SteadyRod"]
+position = Vector3(0, -1.1, 0)
+radius = 0.13
+height = 0.55
+sides = 10
+material = SubResource("Material_dark_wood")
+
+[node name="PriceLabel" type="Label3D" parent="World/Shop/RodDisplays/SteadyRod"]
+position = Vector3(0, 1.65, 0)
+pixel_size = 0.005
+outline_size = 8
+text = "Steady\n0 coin"
+font_size = 32
+
+[node name="PurchaseArea" type="Area3D" parent="World/Shop/RodDisplays/SteadyRod"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Shop/RodDisplays/SteadyRod/PurchaseArea"]
+shape = SubResource("Shape_rod_purchase")
+
+[node name="ResponsiveRod" type="Node3D" parent="World/Shop/RodDisplays"]
+position = Vector3(1.55, 1.35, -0.4)
+rotation_degrees = Vector3(0, 0, 12)
+
+[node name="Rod" type="CSGCylinder3D" parent="World/Shop/RodDisplays/ResponsiveRod"]
+radius = 0.055
+height = 2.7
+sides = 10
+material = SubResource("Material_rod_responsive")
+
+[node name="Grip" type="CSGCylinder3D" parent="World/Shop/RodDisplays/ResponsiveRod"]
+position = Vector3(0, -1.18, 0)
+radius = 0.12
+height = 0.5
+sides = 10
+material = SubResource("Material_dark_wood")
+
+[node name="PriceLabel" type="Label3D" parent="World/Shop/RodDisplays/ResponsiveRod"]
+position = Vector3(0, 1.65, 0)
+pixel_size = 0.005
+outline_size = 8
+text = "Responsive\n1 coin"
+font_size = 32
+
+[node name="PurchaseArea" type="Area3D" parent="World/Shop/RodDisplays/ResponsiveRod"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Shop/RodDisplays/ResponsiveRod/PurchaseArea"]
+shape = SubResource("Shape_rod_purchase")
+
+[node name="FishRecords" type="Node3D" parent="World/Shop"]
+position = Vector3(-0.7, 0, -0.55)
+
+[node name="Till" type="Area3D" parent="World/Shop"]
+position = Vector3(-1.55, 0.62, 0.75)
+
+[node name="VisualRoot" type="Node3D" parent="World/Shop/Till"]
+
+[node name="TillBody" type="CSGBox3D" parent="World/Shop/Till/VisualRoot"]
+size = Vector3(0.9, 0.7, 0.65)
+material = SubResource("Material_accent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Shop/Till"]
+shape = SubResource("Shape_return")
+
+[node name="Coins" type="Label3D" parent="World/Shop"]
+position = Vector3(-1.55, 1.25, 0.75)
+pixel_size = 0.004
+outline_size = 8
+text = "0 coin"
+font_size = 32
+
+[node name="TillFeedback" type="Node3D" parent="World/Shop"]
+script = ExtResource("11_confirmation")
+target_path = NodePath("../Till/VisualRoot")
+
+[node name="RodFeedback" type="Node3D" parent="World/Shop"]
+script = ExtResource("11_confirmation")
+target_path = NodePath("../RodDisplays")
+
+[node name="Presenter" type="Node" parent="World/Shop"]
+script = ExtResource("5_shop_presenter")
+fish_records_root_path = NodePath("../FishRecords")
+till_area_path = NodePath("../Till")
+coins_label_path = NodePath("../Coins")
+rod_ids = Array[StringName]([&"steady", &"responsive"])
+rod_area_paths = Array[NodePath]([NodePath("../RodDisplays/SteadyRod/PurchaseArea"), NodePath("../RodDisplays/ResponsiveRod/PurchaseArea")])
+rod_label_paths = Array[NodePath]([NodePath("../RodDisplays/SteadyRod/PriceLabel"), NodePath("../RodDisplays/ResponsiveRod/PriceLabel")])
+till_feedback_path = NodePath("../TillFeedback")
+rod_feedback_path = NodePath("../RodFeedback")
+record_width = 0.75
+
+[node name="InteractionArea" type="Area3D" parent="World/Shop"]
+position = Vector3(0, 1.9, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Shop/InteractionArea"]
+shape = SubResource("Shape_shop")
+
+[node name="ReturnTarget" type="Area3D" parent="World/Shop" groups=["dock_return_target"]]
+position = Vector3(-1.65, 1.05, 2.6)
+
+[node name="VisualRoot" type="Node3D" parent="World/Shop/ReturnTarget"]
+
+[node name="ReturnMarker" type="CSGBox3D" parent="World/Shop/ReturnTarget/VisualRoot"]
+size = Vector3(0.8, 0.8, 0.25)
+material = SubResource("Material_accent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Shop/ReturnTarget"]
+shape = SubResource("Shape_return")
+
+[node name="HoverFeedback" type="Node3D" parent="World/Shop/ReturnTarget"]
+script = ExtResource("3_hover")
+target_path = NodePath("../VisualRoot")
+hover_scale = 1.1
+hover_lift = 0.05
+
+[node name="HoverFeedback" type="Node3D" parent="World/Shop"]
+script = ExtResource("3_hover")
+target_path = NodePath("../MotionRoot/HoverRoot")
+hover_scale = 1.03
+hover_lift = 0.04
+
+[node name="AmbientMotion" type="Node3D" parent="World/Shop"]
+script = ExtResource("4_motion")
+target_path = NodePath("../RodDisplays")
+bob_height = 0.015
+sway_degrees = 0.15
+cycles_per_second = 0.12
+phase_offset = 0.5
+
+[node name="MapSign" type="Node3D" parent="World"]
+position = Vector3(-5.8, 0, 1.6)
+
+[node name="MotionRoot" type="Node3D" parent="World/MapSign"]
+
+[node name="HoverRoot" type="Node3D" parent="World/MapSign/MotionRoot"]
+
+[node name="LeftPost" type="CSGBox3D" parent="World/MapSign/MotionRoot/HoverRoot"]
+position = Vector3(-1.6, 1.35, 0)
+size = Vector3(0.22, 2.7, 0.22)
+material = SubResource("Material_dark_wood")
+
+[node name="RightPost" type="CSGBox3D" parent="World/MapSign/MotionRoot/HoverRoot"]
+position = Vector3(1.6, 1.35, 0)
+size = Vector3(0.22, 2.7, 0.22)
+material = SubResource("Material_dark_wood")
+
+[node name="Board" type="CSGBox3D" parent="World/MapSign/MotionRoot/HoverRoot"]
+position = Vector3(0, 2.25, 0)
+size = Vector3(3.7, 2.2, 0.28)
+material = SubResource("Material_map")
+
+[node name="UnknownLake" type="Node3D" parent="World/MapSign"]
+position = Vector3(-0.85, 2.35, 0.18)
+
+[node name="WaterMark" type="CSGCylinder3D" parent="World/MapSign/UnknownLake"]
+rotation_degrees = Vector3(90, 0, 0)
+radius = 0.52
+height = 0.08
+sides = 16
+material = SubResource("Material_rod_steady")
+
+[node name="QuestionStem" type="CSGBox3D" parent="World/MapSign/UnknownLake"]
+position = Vector3(0, 0.04, 0.08)
+size = Vector3(0.18, 0.52, 0.08)
+material = SubResource("Material_dark_wood")
+
+[node name="UnknownRiver" type="Node3D" parent="World/MapSign"]
+position = Vector3(0.85, 2.35, 0.18)
+
+[node name="WaterMark" type="CSGBox3D" parent="World/MapSign/UnknownRiver"]
+size = Vector3(1.0, 0.62, 0.08)
+material = SubResource("Material_rod_steady")
+
+[node name="QuestionStem" type="CSGBox3D" parent="World/MapSign/UnknownRiver"]
+position = Vector3(0, 0.04, 0.08)
+size = Vector3(0.18, 0.52, 0.08)
+material = SubResource("Material_dark_wood")
+
+[node name="InteractionArea" type="Area3D" parent="World/MapSign"]
+position = Vector3(0, 2.0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MapSign/InteractionArea"]
+shape = SubResource("Shape_map")
+
+[node name="ReturnTarget" type="Area3D" parent="World/MapSign" groups=["dock_return_target"]]
+position = Vector3(1.45, 0.75, 1)
+
+[node name="VisualRoot" type="Node3D" parent="World/MapSign/ReturnTarget"]
+
+[node name="ReturnMarker" type="CSGBox3D" parent="World/MapSign/ReturnTarget/VisualRoot"]
+size = Vector3(0.8, 0.8, 0.25)
+material = SubResource("Material_accent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MapSign/ReturnTarget"]
+shape = SubResource("Shape_return")
+
+[node name="HoverFeedback" type="Node3D" parent="World/MapSign/ReturnTarget"]
+script = ExtResource("3_hover")
+target_path = NodePath("../VisualRoot")
+hover_scale = 1.1
+hover_lift = 0.05
+
+[node name="HoverFeedback" type="Node3D" parent="World/MapSign"]
+script = ExtResource("3_hover")
+target_path = NodePath("../MotionRoot/HoverRoot")
+hover_scale = 1.04
+hover_lift = 0.05
+
+[node name="AmbientMotion" type="Node3D" parent="World/MapSign"]
+script = ExtResource("4_motion")
+target_path = NodePath("../MotionRoot")
+bob_height = 0.015
+sway_degrees = 0.3
+cycles_per_second = 0.18
+phase_offset = 0.25
+
+[node name="Canoe" type="Node3D" parent="World"]
+position = Vector3(0, 0, -10)
+
+[node name="MotionRoot" type="Node3D" parent="World/Canoe"]
+
+[node name="HoverRoot" type="Node3D" parent="World/Canoe/MotionRoot"]
+
+[node name="Hull" type="CSGBox3D" parent="World/Canoe/MotionRoot/HoverRoot"]
+position = Vector3(0, 0.2, 0)
+size = Vector3(2.5, 0.55, 4.2)
+material = SubResource("Material_wood")
+
+[node name="Bow" type="CSGCylinder3D" parent="World/Canoe/MotionRoot/HoverRoot"]
+position = Vector3(0, 0.2, -2.0)
+scale = Vector3(1.25, 0.42, 0.8)
+radius = 1.0
+height = 0.6
+sides = 12
+material = SubResource("Material_wood")
+
+[node name="SeatFront" type="CSGBox3D" parent="World/Canoe/MotionRoot/HoverRoot"]
+position = Vector3(0, 0.62, -0.75)
+size = Vector3(2.0, 0.15, 0.38)
+material = SubResource("Material_dark_wood")
+
+[node name="SeatBack" type="CSGBox3D" parent="World/Canoe/MotionRoot/HoverRoot"]
+position = Vector3(0, 0.62, 0.75)
+size = Vector3(2.0, 0.15, 0.38)
+material = SubResource("Material_dark_wood")
+
+[node name="Gangplank" type="CSGBox3D" parent="World/Canoe"]
+position = Vector3(0, 0.15, 3.0)
+size = Vector3(1.5, 0.18, 2.5)
+material = SubResource("Material_wood")
+
+[node name="InteractionArea" type="Area3D" parent="World/Canoe"]
+position = Vector3(0, 0.8, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Canoe/InteractionArea"]
+shape = SubResource("Shape_canoe")
+
+[node name="ReturnTarget" type="Area3D" parent="World/Canoe" groups=["dock_return_target"]]
+position = Vector3(0.9, 1.05, 3.1)
+
+[node name="VisualRoot" type="Node3D" parent="World/Canoe/ReturnTarget"]
+
+[node name="ReturnMarker" type="CSGBox3D" parent="World/Canoe/ReturnTarget/VisualRoot"]
+size = Vector3(0.8, 0.8, 0.25)
+material = SubResource("Material_accent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Canoe/ReturnTarget"]
+shape = SubResource("Shape_return")
+
+[node name="HoverFeedback" type="Node3D" parent="World/Canoe/ReturnTarget"]
+script = ExtResource("3_hover")
+target_path = NodePath("../VisualRoot")
+hover_scale = 1.1
+hover_lift = 0.05
+
+[node name="BoardingTarget" type="Area3D" parent="World/Canoe"]
+visible = false
+position = Vector3(-0.65, 0.75, 2.1)
+input_ray_pickable = false
+
+[node name="VisualRoot" type="Node3D" parent="World/Canoe/BoardingTarget"]
+
+[node name="BoardingMarker" type="CSGBox3D" parent="World/Canoe/BoardingTarget/VisualRoot"]
+position = Vector3(0, -0.3, 0)
+size = Vector3(0.9, 0.18, 0.9)
+material = SubResource("Material_accent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Canoe/BoardingTarget"]
+shape = SubResource("Shape_return")
+
+[node name="HoverFeedback" type="Node3D" parent="World/Canoe/BoardingTarget"]
+script = ExtResource("3_hover")
+target_path = NodePath("../VisualRoot")
+hover_scale = 1.12
+hover_lift = 0.08
+
+[node name="HoverFeedback" type="Node3D" parent="World/Canoe"]
+script = ExtResource("3_hover")
+target_path = NodePath("../MotionRoot/HoverRoot")
+hover_scale = 1.03
+hover_lift = 0.035
+
+[node name="AmbientMotion" type="Node3D" parent="World/Canoe"]
+script = ExtResource("4_motion")
+target_path = NodePath("../MotionRoot")
+bob_height = 0.05
+sway_degrees = 1.2
+cycles_per_second = 0.35
+phase_offset = 0.1
+
+[connection signal="input_event" from="World/Warehouse/InteractionArea" to="." method="_on_target_input_event" binds=[&"warehouse"]]
+[connection signal="mouse_entered" from="World/Warehouse/InteractionArea" to="World/Warehouse/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Warehouse/InteractionArea" to="World/Warehouse/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/Warehouse/ReturnTarget" to="." method="_on_return_input_event"]
+[connection signal="mouse_entered" from="World/Warehouse/ReturnTarget" to="World/Warehouse/ReturnTarget/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Warehouse/ReturnTarget" to="World/Warehouse/ReturnTarget/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/Shop/InteractionArea" to="." method="_on_target_input_event" binds=[&"shop"]]
+[connection signal="mouse_entered" from="World/Shop/InteractionArea" to="World/Shop/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Shop/InteractionArea" to="World/Shop/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/Shop/ReturnTarget" to="." method="_on_return_input_event"]
+[connection signal="mouse_entered" from="World/Shop/ReturnTarget" to="World/Shop/ReturnTarget/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Shop/ReturnTarget" to="World/Shop/ReturnTarget/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/MapSign/InteractionArea" to="." method="_on_target_input_event" binds=[&"map"]]
+[connection signal="mouse_entered" from="World/MapSign/InteractionArea" to="World/MapSign/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/MapSign/InteractionArea" to="World/MapSign/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/MapSign/ReturnTarget" to="." method="_on_return_input_event"]
+[connection signal="mouse_entered" from="World/MapSign/ReturnTarget" to="World/MapSign/ReturnTarget/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/MapSign/ReturnTarget" to="World/MapSign/ReturnTarget/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/Canoe/InteractionArea" to="." method="_on_target_input_event" binds=[&"canoe"]]
+[connection signal="mouse_entered" from="World/Canoe/InteractionArea" to="World/Canoe/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Canoe/InteractionArea" to="World/Canoe/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/Canoe/ReturnTarget" to="." method="_on_return_input_event"]
+[connection signal="mouse_entered" from="World/Canoe/ReturnTarget" to="World/Canoe/ReturnTarget/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Canoe/ReturnTarget" to="World/Canoe/ReturnTarget/HoverFeedback" method="set_hovered" binds=[false]]
+[connection signal="input_event" from="World/Canoe/BoardingTarget" to="." method="_on_boarding_input_event"]
+[connection signal="mouse_entered" from="World/Canoe/BoardingTarget" to="World/Canoe/BoardingTarget/HoverFeedback" method="set_hovered" binds=[true]]
+[connection signal="mouse_exited" from="World/Canoe/BoardingTarget" to="World/Canoe/BoardingTarget/HoverFeedback" method="set_hovered" binds=[false]]

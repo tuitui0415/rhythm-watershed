@@ -1,0 +1,998 @@
+[gd_scene format=3 uid="uid://6wklavsptrig"]
+
+[ext_resource type="Script" uid="uid://bo3yq3omj5cvg" path="res://scripts/presentation/camera_transition_controller.gd" id="1_fakj6"]
+[ext_resource type="Script" uid="uid://b5j6b1f4uxaw0" path="res://scripts/editor/fish_presentation_preview_controller.gd" id="2_baxw1"]
+[ext_resource type="Script" uid="uid://dfqcr8vm63fr6" path="res://scripts/presentation/fish_model_host_3d.gd" id="3_rrlu0"]
+[ext_resource type="Resource" path="res://data/demo_fish_presentation_catalog.tres" id="4_826g0"]
+[ext_resource type="Script" uid="uid://ya21wns0phb5" path="res://scripts/presentation/world_space_info_display_3d.gd" id="5_2tfh2"]
+[ext_resource type="Script" uid="uid://ccxp5lt8svnxs" path="res://scripts/presentation/world_hover_feedback_3d.gd" id="6_xauq2"]
+[ext_resource type="Script" uid="uid://c354eoq6jxhhe" path="res://scripts/presentation/world_confirmation_feedback_3d.gd" id="7_gx0c1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfyc4"]
+albedo_color = Color(0.20392157, 0.25882354, 0.2901961, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_kw3j2"]
+size = Vector3(2.45, 0.26, 1.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ncbh"]
+albedo_color = Color(0.28, 0.39, 0.43, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_rdhru"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxw0h"]
+albedo_color = Color(0.58, 0.67, 0.65, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_swvdl"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emtgn"]
+albedo_color = Color(0.79, 0.53, 0.31, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_fc8wa"]
+size = Vector3(0.56, 0.62, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fm1h0"]
+albedo_color = Color(0.79, 0.53, 0.31, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_ukdiu"]
+size = Vector3(0.58, 0.18, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p1neo"]
+albedo_color = Color(0.04, 0.035, 0.03, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_4lbx8"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uyg8y"]
+albedo_color = Color(0.04, 0.035, 0.03, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_kw0fy"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4k263"]
+albedo_color = Color(0.79, 0.53, 0.31, 1)
+roughness = 0.72
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bc43p"]
+top_radius = 0.018
+bottom_radius = 0.025
+height = 0.8
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7hh7"]
+albedo_color = Color(0.79, 0.53, 0.31, 1)
+roughness = 0.72
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l86pa"]
+top_radius = 0.018
+bottom_radius = 0.025
+height = 0.8
+radial_segments = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbj35"]
+size = Vector3(2.5, 2.5, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mrlb"]
+albedo_color = Color(0.20392157, 0.25882354, 0.2901961, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_xflwk"]
+size = Vector3(2.45, 0.26, 1.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tc47o"]
+albedo_color = Color(0.72, 0.65, 0.43, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_gju3q"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4fob"]
+albedo_color = Color(0.78, 0.82, 0.79, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_2780r"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmpgm"]
+albedo_color = Color(0.85, 0.61, 0.25, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_arjua"]
+size = Vector3(0.5, 0.78, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6nktl"]
+albedo_color = Color(0.85, 0.61, 0.25, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_nfd1v"]
+size = Vector3(0.75, 0.22, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0wim"]
+albedo_color = Color(0.85, 0.61, 0.25, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_f1msf"]
+size = Vector3(0.42, 0.08, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88j75"]
+albedo_color = Color(0.04, 0.035, 0.03, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_4v4h8"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yrd6u"]
+albedo_color = Color(0.04, 0.035, 0.03, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_jinwc"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_am0wl"]
+size = Vector3(2.5, 2.5, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nplyd"]
+albedo_color = Color(0.20392157, 0.25882354, 0.2901961, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_43mbu"]
+size = Vector3(2.45, 0.26, 1.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8yepf"]
+albedo_color = Color(0.25, 0.3, 0.2, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_ltb3y"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ks5on"]
+albedo_color = Color(0.47, 0.48, 0.31, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_74im7"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5cth6"]
+albedo_color = Color(0.68, 0.55, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_wfcvh"]
+size = Vector3(0.58, 0.58, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8nkd"]
+albedo_color = Color(0.68, 0.55, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_bbhvs"]
+size = Vector3(1.2, 0.16, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygoy7"]
+albedo_color = Color(0.035, 0.03, 0.025, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_1kbx7"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdn20"]
+albedo_color = Color(0.035, 0.03, 0.025, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_uyw0i"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yd4cq"]
+albedo_color = Color(0.68, 0.55, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_xsypv"]
+size = Vector3(0.16, 0.58, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ilny"]
+albedo_color = Color(0.68, 0.55, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_fo2up"]
+size = Vector3(0.16, 0.58, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xx1y8"]
+albedo_color = Color(0.68, 0.55, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_5figr"]
+size = Vector3(0.16, 0.58, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_giheu"]
+albedo_color = Color(0.035, 0.03, 0.025, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_u5r4f"]
+size = Vector3(0.08, 0.08, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i6lmy"]
+size = Vector3(2.5, 2.5, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jdaum"]
+albedo_color = Color(0.20392157, 0.25882354, 0.2901961, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_vgm5h"]
+size = Vector3(2.45, 0.26, 1.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp57g"]
+albedo_color = Color(0.38, 0.56, 0.54, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_0i08f"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yggiy"]
+albedo_color = Color(0.71, 0.68, 0.5, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_q7v5j"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rs1g5"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_fghae"]
+size = Vector3(0.58, 0.38, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y1qn6"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_viuyu"]
+size = Vector3(0.58, 0.38, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4q5v"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_kb8hw"]
+size = Vector3(0.55, 0.18, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kvevh"]
+albedo_color = Color(0.035, 0.03, 0.025, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_wdxpg"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3cr3"]
+albedo_color = Color(0.035, 0.03, 0.025, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_yxo4t"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vo8xx"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_wcrc2"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3l8vy"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_ow12t"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grttr"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_ppkwm"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ccem"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_1h7xh"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daweo"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_ha3mx"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lr28o"]
+albedo_color = Color(0.84, 0.38, 0.3, 1)
+roughness = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_yxfeg"]
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44m4q"]
+size = Vector3(2.5, 2.5, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spyka"]
+albedo_color = Color(0.8784314, 0.6666667, 0.28235295, 1)
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_oh6lg"]
+radius = 0.42
+height = 0.84
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lnrgv"]
+radius = 0.6
+
+[node name="FishPresentationPreview" type="Node3D" unique_id=1689885881]
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=86434978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 13)
+current = true
+fov = 58.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=403354049]
+transform = Transform3D(0.87758255, 0.32679504, -0.35079032, 0, 0.73168886, 0.6816388, 0.47942555, -0.5981943, 0.6421174, 0, 0, 0)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="CameraTransition" type="Node" parent="." unique_id=1232856549]
+script = ExtResource("1_fakj6")
+camera_path = NodePath("../PreviewCamera")
+
+[node name="PreviewController" type="Node" parent="." unique_id=1588771155]
+script = ExtResource("2_baxw1")
+camera_controller_path = NodePath("../CameraTransition")
+return_confirmation_path = NodePath("../ReturnObject/Confirmation")
+fish_host_paths = Array[NodePath]([NodePath("../Displays/Catfish/VisualRoot/FishHost"), NodePath("../Displays/CrucianCarp/VisualRoot/FishHost"), NodePath("../Displays/Snakehead/VisualRoot/FishHost"), NodePath("../Displays/StreamTrout/VisualRoot/FishHost")])
+info_display_paths = Array[NodePath]([NodePath("../Displays/Catfish/InfoDisplay"), NodePath("../Displays/CrucianCarp/InfoDisplay"), NodePath("../Displays/Snakehead/InfoDisplay"), NodePath("../Displays/StreamTrout/InfoDisplay")])
+confirmation_paths = Array[NodePath]([NodePath("../Displays/Catfish/Confirmation"), NodePath("../Displays/CrucianCarp/Confirmation"), NodePath("../Displays/Snakehead/Confirmation"), NodePath("../Displays/StreamTrout/Confirmation")])
+focus_transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.25, 5.2), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.25, 5.2), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.25, 5.2), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.25, 5.2)])
+overview_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 13)
+
+[node name="Displays" type="Node3D" parent="." unique_id=996060644]
+
+[node name="Catfish" type="Node3D" parent="Displays" unique_id=1215132438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 0)
+
+[node name="VisualRoot" type="Node3D" parent="Displays/Catfish" unique_id=89046807]
+
+[node name="Plinth" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot" unique_id=1239751947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+material_override = SubResource("StandardMaterial3D_qfyc4")
+mesh = SubResource("BoxMesh_kw3j2")
+
+[node name="FishHost" type="Node3D" parent="Displays/Catfish/VisualRoot" unique_id=695416289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+script = ExtResource("3_rrlu0")
+catalog = ExtResource("4_826g0")
+model_container_path = NodePath("ModelRoot")
+fish_id = &"catfish"
+discovered = true
+auto_refresh_on_ready = false
+
+[node name="ModelRoot" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost" unique_id=1741350159]
+
+[node name="FishModel" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot" unique_id=1352486688]
+metadata/fish_id = &"catfish"
+metadata/shape = &"catfish"
+
+[node name="Body" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=733673369]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/Body" unique_id=1201774825]
+transform = Transform3D(1.55, 0, 0, 0, 0.48, 0, 0, 0, 0.42, -0.25, 0, 0)
+material_override = SubResource("StandardMaterial3D_8ncbh")
+mesh = SubResource("SphereMesh_rdhru")
+
+[node name="Head" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=152112323]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/Head" unique_id=1254971164]
+transform = Transform3D(0.72, 0, 0, 0, 0.38, 0, 0, 0, 0.57, 1.02, -0.04, 0)
+material_override = SubResource("StandardMaterial3D_mxw0h")
+mesh = SubResource("SphereMesh_swvdl")
+
+[node name="TailPivot" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=97090038]
+
+[node name="Tail" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/TailPivot" unique_id=635074105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0, 0)
+material_override = SubResource("StandardMaterial3D_emtgn")
+mesh = SubResource("BoxMesh_fc8wa")
+
+[node name="Fins" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=189455493]
+
+[node name="FinTop" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/Fins" unique_id=976928611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.48, 0)
+material_override = SubResource("StandardMaterial3D_fm1h0")
+mesh = SubResource("BoxMesh_ukdiu")
+
+[node name="Eyes" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=147745460]
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=1692436116]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.3, 0.13, 0.42)
+material_override = SubResource("StandardMaterial3D_p1neo")
+mesh = SubResource("SphereMesh_4lbx8")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=1324562157]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.3, 0.13, -0.42)
+material_override = SubResource("StandardMaterial3D_uyg8y")
+mesh = SubResource("SphereMesh_kw0fy")
+
+[node name="SpeciesDetails" type="Node3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=691677832]
+
+[node name="BarbelLeft" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails" unique_id=299994351]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 1.55, -0.08, 0.34)
+material_override = SubResource("StandardMaterial3D_4k263")
+mesh = SubResource("CylinderMesh_bc43p")
+
+[node name="BarbelRight" type="MeshInstance3D" parent="Displays/Catfish/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails" unique_id=328792954]
+transform = Transform3D(0.8525245, -0.52268726, 0, 0.52268726, 0.8525245, 0, 0, 0, 1, 1.55, -0.08, -0.34)
+material_override = SubResource("StandardMaterial3D_i7hh7")
+mesh = SubResource("CylinderMesh_l86pa")
+
+[node name="InfoDisplay" type="Node3D" parent="Displays/Catfish" unique_id=560385376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+script = ExtResource("5_2tfh2")
+title_path = NodePath("Title")
+primary_path = NodePath("Primary")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card0"), NodePath("Card1")])
+
+[node name="Title" type="Label3D" parent="Displays/Catfish/InfoDisplay" unique_id=1859826301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "Catfish"
+font_size = 48
+outline_size = 10
+
+[node name="Primary" type="Label3D" parent="Displays/Catfish/InfoDisplay" unique_id=2121223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "×2"
+font_size = 34
+outline_size = 10
+
+[node name="Secondary" type="Label3D" parent="Displays/Catfish/InfoDisplay" unique_id=825723802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+font_size = 28
+outline_size = 10
+
+[node name="Card0" type="Label3D" parent="Displays/Catfish/InfoDisplay" unique_id=609809622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "▬"
+font_size = 42
+outline_size = 10
+
+[node name="Card1" type="Label3D" parent="Displays/Catfish/InfoDisplay" unique_id=1968848547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "●●"
+font_size = 42
+outline_size = 10
+
+[node name="Hover" type="Node3D" parent="Displays/Catfish" unique_id=1379812172]
+script = ExtResource("6_xauq2")
+target_path = NodePath("../VisualRoot")
+
+[node name="Confirmation" type="Node3D" parent="Displays/Catfish" unique_id=729503247]
+script = ExtResource("7_gx0c1")
+target_path = NodePath("../VisualRoot")
+
+[node name="InteractionArea" type="Area3D" parent="Displays/Catfish" unique_id=488313700]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Displays/Catfish/InteractionArea" unique_id=706341927]
+shape = SubResource("BoxShape3D_pbj35")
+
+[node name="CrucianCarp" type="Node3D" parent="Displays" unique_id=180535240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="VisualRoot" type="Node3D" parent="Displays/CrucianCarp" unique_id=542781581]
+
+[node name="Plinth" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot" unique_id=1575831799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+material_override = SubResource("StandardMaterial3D_2mrlb")
+mesh = SubResource("BoxMesh_xflwk")
+
+[node name="FishHost" type="Node3D" parent="Displays/CrucianCarp/VisualRoot" unique_id=406002946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+script = ExtResource("3_rrlu0")
+catalog = ExtResource("4_826g0")
+model_container_path = NodePath("ModelRoot")
+fish_id = &"crucian_carp"
+discovered = true
+auto_refresh_on_ready = false
+
+[node name="ModelRoot" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost" unique_id=1197706823]
+
+[node name="FishModel" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot" unique_id=2018854067]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
+metadata/fish_id = &"crucian_carp"
+metadata/shape = &"carp"
+
+[node name="Body" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=2044852882]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/Body" unique_id=1736235694]
+transform = Transform3D(1.25, 0, 0, 0, 0.76, 0, 0, 0, 0.4, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_tc47o")
+mesh = SubResource("SphereMesh_gju3q")
+
+[node name="Head" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=2042207204]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/Head" unique_id=479920786]
+transform = Transform3D(0.52, 0, 0, 0, 0.55, 0, 0, 0, 0.38, 1, 0.02, 0)
+material_override = SubResource("StandardMaterial3D_g4fob")
+mesh = SubResource("SphereMesh_2780r")
+
+[node name="TailPivot" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1240761886]
+
+[node name="Tail" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/TailPivot" unique_id=536259873]
+transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, -1.38, 0, 0)
+material_override = SubResource("StandardMaterial3D_wmpgm")
+mesh = SubResource("BoxMesh_arjua")
+
+[node name="Fins" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=264054444]
+
+[node name="FinTop" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/Fins" unique_id=1982169415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.74, 0)
+material_override = SubResource("StandardMaterial3D_6nktl")
+mesh = SubResource("BoxMesh_nfd1v")
+
+[node name="FinSide" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/Fins" unique_id=1512468514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.1, 0.38)
+material_override = SubResource("StandardMaterial3D_w0wim")
+mesh = SubResource("BoxMesh_f1msf")
+
+[node name="Eyes" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1258102395]
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=1887047671]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.25, 0.2, 0.3)
+material_override = SubResource("StandardMaterial3D_88j75")
+mesh = SubResource("SphereMesh_4v4h8")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=901941935]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.25, 0.2, -0.3)
+material_override = SubResource("StandardMaterial3D_yrd6u")
+mesh = SubResource("SphereMesh_jinwc")
+
+[node name="SpeciesDetails" type="Node3D" parent="Displays/CrucianCarp/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1262463655]
+
+[node name="InfoDisplay" type="Node3D" parent="Displays/CrucianCarp" unique_id=283815014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+script = ExtResource("5_2tfh2")
+title_path = NodePath("Title")
+primary_path = NodePath("Primary")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card0"), NodePath("Card1")])
+
+[node name="Title" type="Label3D" parent="Displays/CrucianCarp/InfoDisplay" unique_id=743949997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "Crucian Carp"
+font_size = 48
+outline_size = 10
+
+[node name="Primary" type="Label3D" parent="Displays/CrucianCarp/InfoDisplay" unique_id=483795812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "×3"
+font_size = 34
+outline_size = 10
+
+[node name="Secondary" type="Label3D" parent="Displays/CrucianCarp/InfoDisplay" unique_id=1257439408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+font_size = 28
+outline_size = 10
+
+[node name="Card0" type="Label3D" parent="Displays/CrucianCarp/InfoDisplay" unique_id=841212171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "○"
+font_size = 42
+outline_size = 10
+
+[node name="Card1" type="Label3D" parent="Displays/CrucianCarp/InfoDisplay" unique_id=1605902079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "●"
+font_size = 42
+outline_size = 10
+
+[node name="Hover" type="Node3D" parent="Displays/CrucianCarp" unique_id=108688729]
+script = ExtResource("6_xauq2")
+target_path = NodePath("../VisualRoot")
+
+[node name="Confirmation" type="Node3D" parent="Displays/CrucianCarp" unique_id=1448541700]
+script = ExtResource("7_gx0c1")
+target_path = NodePath("../VisualRoot")
+
+[node name="InteractionArea" type="Area3D" parent="Displays/CrucianCarp" unique_id=1336788348]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Displays/CrucianCarp/InteractionArea" unique_id=1989779343]
+shape = SubResource("BoxShape3D_am0wl")
+
+[node name="Snakehead" type="Node3D" parent="Displays" unique_id=534745014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="VisualRoot" type="Node3D" parent="Displays/Snakehead" unique_id=747895820]
+
+[node name="Plinth" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot" unique_id=320370289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+material_override = SubResource("StandardMaterial3D_nplyd")
+mesh = SubResource("BoxMesh_43mbu")
+
+[node name="FishHost" type="Node3D" parent="Displays/Snakehead/VisualRoot" unique_id=709109093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+script = ExtResource("3_rrlu0")
+catalog = ExtResource("4_826g0")
+model_container_path = NodePath("ModelRoot")
+fish_id = &"snakehead"
+discovered = true
+auto_refresh_on_ready = false
+
+[node name="ModelRoot" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost" unique_id=1358086041]
+
+[node name="FishModel" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot" unique_id=652831370]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+metadata/fish_id = &"snakehead"
+metadata/shape = &"snakehead"
+
+[node name="Body" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=738263059]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/Body" unique_id=1517689986]
+transform = Transform3D(1.72, 0, 0, 0, 0.48, 0, 0, 0, 0.5, -0.25, 0, 0)
+material_override = SubResource("StandardMaterial3D_8yepf")
+mesh = SubResource("SphereMesh_ltb3y")
+
+[node name="Head" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1825551142]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/Head" unique_id=406070912]
+transform = Transform3D(0.72, 0, 0, 0, 0.48, 0, 0, 0, 0.5, 1.18, 0, 0)
+material_override = SubResource("StandardMaterial3D_ks5on")
+mesh = SubResource("SphereMesh_74im7")
+
+[node name="TailPivot" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=278747293]
+
+[node name="Tail" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/TailPivot" unique_id=1803757832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.88, 0, 0)
+material_override = SubResource("StandardMaterial3D_5cth6")
+mesh = SubResource("BoxMesh_wfcvh")
+
+[node name="Fins" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=567345592]
+
+[node name="FinTop" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/Fins" unique_id=1999039852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.48, 0)
+material_override = SubResource("StandardMaterial3D_x8nkd")
+mesh = SubResource("BoxMesh_bbhvs")
+
+[node name="Eyes" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=907917218]
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=1893261531]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.48, 0.17, 0.36)
+material_override = SubResource("StandardMaterial3D_ygoy7")
+mesh = SubResource("SphereMesh_1kbx7")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=436637463]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.48, 0.17, -0.36)
+material_override = SubResource("StandardMaterial3D_vdn20")
+mesh = SubResource("SphereMesh_uyw0i")
+
+[node name="SpeciesDetails" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=957874506]
+
+[node name="Bands" type="Node3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails" unique_id=2125191558]
+
+[node name="Band0" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Bands" unique_id=1564265901]
+transform = Transform3D(0.97589743, 0.21822962, 0, -0.21822962, 0.97589743, 0, 0, 0, 1, -0.85, 0.02, 0.5)
+material_override = SubResource("StandardMaterial3D_yd4cq")
+mesh = SubResource("BoxMesh_xsypv")
+
+[node name="Band1" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Bands" unique_id=1102351092]
+transform = Transform3D(0.97589743, 0.21822962, 0, -0.21822962, 0.97589743, 0, 0, 0, 1, -0.2, 0.02, 0.5)
+material_override = SubResource("StandardMaterial3D_6ilny")
+mesh = SubResource("BoxMesh_fo2up")
+
+[node name="Band2" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Bands" unique_id=494144816]
+transform = Transform3D(0.97589743, 0.21822962, 0, -0.21822962, 0.97589743, 0, 0, 0, 1, 0.45, 0.02, 0.5)
+material_override = SubResource("StandardMaterial3D_xx1y8")
+mesh = SubResource("BoxMesh_5figr")
+
+[node name="Mouth" type="MeshInstance3D" parent="Displays/Snakehead/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails" unique_id=601338173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, -0.12, 0)
+material_override = SubResource("StandardMaterial3D_giheu")
+mesh = SubResource("BoxMesh_u5r4f")
+
+[node name="InfoDisplay" type="Node3D" parent="Displays/Snakehead" unique_id=675387655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+script = ExtResource("5_2tfh2")
+title_path = NodePath("Title")
+primary_path = NodePath("Primary")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card0"), NodePath("Card1")])
+
+[node name="Title" type="Label3D" parent="Displays/Snakehead/InfoDisplay" unique_id=1860753242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "Snakehead"
+font_size = 48
+outline_size = 10
+
+[node name="Primary" type="Label3D" parent="Displays/Snakehead/InfoDisplay" unique_id=128401453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "×1"
+font_size = 34
+outline_size = 10
+
+[node name="Secondary" type="Label3D" parent="Displays/Snakehead/InfoDisplay" unique_id=1687501132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+font_size = 28
+outline_size = 10
+
+[node name="Card0" type="Label3D" parent="Displays/Snakehead/InfoDisplay" unique_id=756330202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "●●"
+font_size = 42
+outline_size = 10
+
+[node name="Card1" type="Label3D" parent="Displays/Snakehead/InfoDisplay" unique_id=425052277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "●●●"
+font_size = 42
+outline_size = 10
+
+[node name="Hover" type="Node3D" parent="Displays/Snakehead" unique_id=930727411]
+script = ExtResource("6_xauq2")
+target_path = NodePath("../VisualRoot")
+
+[node name="Confirmation" type="Node3D" parent="Displays/Snakehead" unique_id=2003658244]
+script = ExtResource("7_gx0c1")
+target_path = NodePath("../VisualRoot")
+
+[node name="InteractionArea" type="Area3D" parent="Displays/Snakehead" unique_id=2094412752]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Displays/Snakehead/InteractionArea" unique_id=1416656967]
+shape = SubResource("BoxShape3D_i6lmy")
+
+[node name="StreamTrout" type="Node3D" parent="Displays" unique_id=1907944668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 0)
+
+[node name="VisualRoot" type="Node3D" parent="Displays/StreamTrout" unique_id=1838031723]
+
+[node name="Plinth" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot" unique_id=1542228696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+material_override = SubResource("StandardMaterial3D_jdaum")
+mesh = SubResource("BoxMesh_vgm5h")
+
+[node name="FishHost" type="Node3D" parent="Displays/StreamTrout/VisualRoot" unique_id=627782889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+script = ExtResource("3_rrlu0")
+catalog = ExtResource("4_826g0")
+model_container_path = NodePath("ModelRoot")
+fish_id = &"stream_trout"
+discovered = true
+auto_refresh_on_ready = false
+
+[node name="ModelRoot" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost" unique_id=2091246516]
+
+[node name="FishModel" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot" unique_id=2132569697]
+metadata/fish_id = &"stream_trout"
+metadata/shape = &"trout"
+
+[node name="Body" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=357975632]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/Body" unique_id=1881364682]
+transform = Transform3D(1.48, 0, 0, 0, 0.52, 0, 0, 0, 0.39, -0.1, 0, 0)
+material_override = SubResource("StandardMaterial3D_bp57g")
+mesh = SubResource("SphereMesh_0i08f")
+
+[node name="Head" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1103333359]
+
+[node name="Core" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/Head" unique_id=1479371362]
+transform = Transform3D(0.58, 0, 0, 0, 0.43, 0, 0, 0, 0.35, 1.12, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_yggiy")
+mesh = SubResource("SphereMesh_q7v5j")
+
+[node name="TailPivot" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=2029394767]
+
+[node name="TailUpper" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/TailPivot" unique_id=702535558]
+transform = Transform3D(0.9393727, 0.3428978, 0, -0.3428978, 0.9393727, 0, 0, 0, 1, -1.62, 0.24, 0)
+material_override = SubResource("StandardMaterial3D_rs1g5")
+mesh = SubResource("BoxMesh_fghae")
+
+[node name="TailLower" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/TailPivot" unique_id=297556246]
+transform = Transform3D(0.9393727, -0.3428978, 0, 0.3428978, 0.9393727, 0, 0, 0, 1, -1.62, -0.24, 0)
+material_override = SubResource("StandardMaterial3D_y1qn6")
+mesh = SubResource("BoxMesh_viuyu")
+
+[node name="Fins" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=394415039]
+
+[node name="FinTop" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/Fins" unique_id=1946372796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.52, 0)
+material_override = SubResource("StandardMaterial3D_j4q5v")
+mesh = SubResource("BoxMesh_kb8hw")
+
+[node name="Eyes" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1530318786]
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=1496909929]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.35, 0.16, 0.27)
+material_override = SubResource("StandardMaterial3D_kvevh")
+mesh = SubResource("SphereMesh_wdxpg")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/Eyes" unique_id=149987327]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 1.35, 0.16, -0.27)
+material_override = SubResource("StandardMaterial3D_c3cr3")
+mesh = SubResource("SphereMesh_yxo4t")
+
+[node name="SpeciesDetails" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel" unique_id=1078466487]
+
+[node name="Spots" type="Node3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails" unique_id=1128612773]
+
+[node name="Spot0" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Spots" unique_id=1437711169]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, -0.75, 0.16, 0.38)
+material_override = SubResource("StandardMaterial3D_vo8xx")
+mesh = SubResource("SphereMesh_wcrc2")
+
+[node name="Spot1" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Spots" unique_id=1037974136]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, -0.2, 0.22, 0.38)
+material_override = SubResource("StandardMaterial3D_3l8vy")
+mesh = SubResource("SphereMesh_ow12t")
+
+[node name="Spot2" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Spots" unique_id=1909626338]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0.35, 0.28, 0.38)
+material_override = SubResource("StandardMaterial3D_grttr")
+mesh = SubResource("SphereMesh_ppkwm")
+
+[node name="Spot3" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Spots" unique_id=401087114]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, -0.75, 0.34, 0.38)
+material_override = SubResource("StandardMaterial3D_8ccem")
+mesh = SubResource("SphereMesh_1h7xh")
+
+[node name="Spot4" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Spots" unique_id=342763586]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, -0.2, 0.4, 0.38)
+material_override = SubResource("StandardMaterial3D_daweo")
+mesh = SubResource("SphereMesh_ha3mx")
+
+[node name="Spot5" type="MeshInstance3D" parent="Displays/StreamTrout/VisualRoot/FishHost/ModelRoot/FishModel/SpeciesDetails/Spots" unique_id=1692498274]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0.35, 0.46, 0.38)
+material_override = SubResource("StandardMaterial3D_lr28o")
+mesh = SubResource("SphereMesh_yxfeg")
+
+[node name="InfoDisplay" type="Node3D" parent="Displays/StreamTrout" unique_id=533500673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+script = ExtResource("5_2tfh2")
+title_path = NodePath("Title")
+primary_path = NodePath("Primary")
+secondary_path = NodePath("Secondary")
+card_slot_paths = Array[NodePath]([NodePath("Card0"), NodePath("Card1")])
+
+[node name="Title" type="Label3D" parent="Displays/StreamTrout/InfoDisplay" unique_id=1533617403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "Stream Trout"
+font_size = 48
+outline_size = 10
+
+[node name="Primary" type="Label3D" parent="Displays/StreamTrout/InfoDisplay" unique_id=19727800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "×4"
+font_size = 34
+outline_size = 10
+
+[node name="Secondary" type="Label3D" parent="Displays/StreamTrout/InfoDisplay" unique_id=780012995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+font_size = 28
+outline_size = 10
+
+[node name="Card0" type="Label3D" parent="Displays/StreamTrout/InfoDisplay" unique_id=1523483488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "●"
+font_size = 42
+outline_size = 10
+
+[node name="Card1" type="Label3D" parent="Displays/StreamTrout/InfoDisplay" unique_id=1647832515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.72, 0)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "○"
+font_size = 42
+outline_size = 10
+
+[node name="Hover" type="Node3D" parent="Displays/StreamTrout" unique_id=1801063595]
+script = ExtResource("6_xauq2")
+target_path = NodePath("../VisualRoot")
+
+[node name="Confirmation" type="Node3D" parent="Displays/StreamTrout" unique_id=1940510360]
+script = ExtResource("7_gx0c1")
+target_path = NodePath("../VisualRoot")
+
+[node name="InteractionArea" type="Area3D" parent="Displays/StreamTrout" unique_id=210544742]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Displays/StreamTrout/InteractionArea" unique_id=1117747217]
+shape = SubResource("BoxShape3D_44m4q")
+
+[node name="ReturnObject" type="Node3D" parent="." unique_id=1951833342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 2.4, 0)
+
+[node name="VisualRoot" type="Node3D" parent="ReturnObject" unique_id=1316682405]
+
+[node name="ReturnDisc" type="MeshInstance3D" parent="ReturnObject/VisualRoot" unique_id=2047021010]
+material_override = SubResource("StandardMaterial3D_spyka")
+mesh = SubResource("SphereMesh_oh6lg")
+
+[node name="ReturnSymbol" type="Label3D" parent="ReturnObject/VisualRoot" unique_id=1842709618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.44)
+modulate = Color(0.9607843, 0.9411765, 0.8627451, 1)
+outline_modulate = Color(0.09019608, 0.1254902, 0.15294118, 1)
+text = "↩"
+font_size = 54
+outline_size = 10
+
+[node name="Hover" type="Node3D" parent="ReturnObject" unique_id=1259924433]
+script = ExtResource("6_xauq2")
+target_path = NodePath("../VisualRoot")
+
+[node name="Confirmation" type="Node3D" parent="ReturnObject" unique_id=2120448205]
+script = ExtResource("7_gx0c1")
+target_path = NodePath("../VisualRoot")
+
+[node name="InteractionArea" type="Area3D" parent="ReturnObject" unique_id=1736607866]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReturnObject/InteractionArea" unique_id=1090122229]
+shape = SubResource("SphereShape3D_lnrgv")

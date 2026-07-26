@@ -1,0 +1,131 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dock_hub.tscn" id="1_dock"]
+[ext_resource type="Script" path="res://scripts/presentation/camera_transition_controller.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/dock/docking_controller.gd" id="3_docking"]
+[ext_resource type="Script" path="res://scripts/application/fishing_session_coordinator.gd" id="4_session"]
+[ext_resource type="Script" path="res://scripts/application/demo_game_flow_controller.gd" id="5_flow"]
+[ext_resource type="Resource" path="res://data/demo_strategy_catalog.tres" id="6_strategy"]
+[ext_resource type="PackedScene" path="res://scenes/fishing_world_slice.tscn" id="7_fishing_world"]
+
+[sub_resource type="StandardMaterial3D" id="Material_proxy"]
+albedo_color = Color(0.16, 0.12, 0.09, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Material_lamp"]
+albedo_color = Color(1, 0.72, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.48, 0.08, 1)
+emission_energy_multiplier = 2.4
+roughness = 0.35
+
+[sub_resource type="BoxShape3D" id="Shape_docking_zone"]
+size = Vector3(7, 3, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_disembark"]
+size = Vector3(1.2, 1.2, 0.8)
+
+[node name="DemoGame" type="Node3D"]
+
+[node name="DockHub" parent="." instance=ExtResource("1_dock")]
+
+[node name="FishingRuntime" type="Node3D" parent="."]
+
+[node name="SailingDockProxy" type="Node3D" parent="."]
+visible = false
+position = Vector3(0, 0, 14)
+
+[node name="DockSilhouette" type="Node3D" parent="SailingDockProxy"]
+
+[node name="Deck" type="CSGBox3D" parent="SailingDockProxy/DockSilhouette"]
+position = Vector3(0, 0, 1)
+size = Vector3(3.2, 0.3, 8)
+material = SubResource("Material_proxy")
+
+[node name="LeftPost" type="CSGBox3D" parent="SailingDockProxy/DockSilhouette"]
+position = Vector3(-1.35, 1, -1.8)
+size = Vector3(0.22, 2, 0.22)
+material = SubResource("Material_proxy")
+
+[node name="RightPost" type="CSGBox3D" parent="SailingDockProxy/DockSilhouette"]
+position = Vector3(1.35, 1, -1.8)
+size = Vector3(0.22, 2, 0.22)
+material = SubResource("Material_proxy")
+
+[node name="LampLandmark" type="Node3D" parent="SailingDockProxy"]
+position = Vector3(0, 0, 2.6)
+
+[node name="Post" type="CSGCylinder3D" parent="SailingDockProxy/LampLandmark"]
+position = Vector3(0, 1.5, 0)
+radius = 0.12
+height = 3
+sides = 10
+material = SubResource("Material_proxy")
+
+[node name="Lamp" type="CSGSphere3D" parent="SailingDockProxy/LampLandmark"]
+position = Vector3(0, 3.05, 0)
+radius = 0.28
+height = 0.56
+radial_segments = 12
+rings = 6
+material = SubResource("Material_lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="SailingDockProxy/LampLandmark"]
+position = Vector3(0, 3.05, 0)
+light_color = Color(1, 0.65, 0.26, 1)
+light_energy = 2.2
+omni_range = 10.0
+
+[node name="DockingZone" type="Area3D" parent="SailingDockProxy"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SailingDockProxy/DockingZone"]
+shape = SubResource("Shape_docking_zone")
+
+[node name="AlignmentTarget" type="Marker3D" parent="SailingDockProxy"]
+position = Vector3(0, 0.35, -1.5)
+
+[node name="DisembarkTarget" type="Area3D" parent="SailingDockProxy"]
+visible = false
+position = Vector3(0.6, 1.0, -3.0)
+input_ray_pickable = false
+
+[node name="Visual" type="CSGBox3D" parent="SailingDockProxy/DisembarkTarget"]
+size = Vector3(1, 1, 0.25)
+material = SubResource("Material_lamp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SailingDockProxy/DisembarkTarget"]
+shape = SubResource("Shape_disembark")
+
+[node name="BoardingCameraTransition" type="Node" parent="."]
+script = ExtResource("2_camera")
+camera_path = NodePath("../DockHub/HubCamera")
+transition_seconds = 1.0
+process_automatically = false
+
+[node name="DockingController" type="Node" parent="."]
+script = ExtResource("3_docking")
+trigger_path = NodePath("../SailingDockProxy/DockingZone")
+alignment_target_path = NodePath("../SailingDockProxy/AlignmentTarget")
+disembark_target_path = NodePath("../SailingDockProxy/DisembarkTarget")
+alignment_seconds = 1.0
+process_automatically = false
+
+[node name="SessionCoordinator" type="Node" parent="."]
+script = ExtResource("4_session")
+strategy_catalog = ExtResource("6_strategy")
+
+[node name="DemoGameFlowController" type="Node" parent="."]
+script = ExtResource("5_flow")
+dock_hub_path = NodePath("../DockHub")
+boarding_camera_controller_path = NodePath("../BoardingCameraTransition")
+dock_return_camera_controller_path = NodePath("../DockHub/CameraTransition")
+dock_camera_path = NodePath("../DockHub/HubCamera")
+boarding_anchor_path = NodePath("../DockHub/CameraAnchors/Boarding")
+dock_visual_root_path = NodePath("../DockHub")
+sailing_dock_proxy_path = NodePath("../SailingDockProxy")
+fishing_runtime_parent_path = NodePath("../FishingRuntime")
+docking_controller_path = NodePath("../DockingController")
+session_coordinator_path = NodePath("../SessionCoordinator")
+warehouse_presenter_path = NodePath("../DockHub/World/Warehouse/WarehousePresenter")
+shop_presenter_path = NodePath("../DockHub/World/Shop/Presenter")
+fishing_world_scene = ExtResource("7_fishing_world")

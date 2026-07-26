@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="FishingDemoStrategyCatalog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/content/fishing_demo_strategy_catalog.gd" id="1_catalog"]
+
+[resource]
+script = ExtResource("1_catalog")
+fish_records = [{
+"aggressive_cards": [&"hold", &"double"],
+"base_price": 2,
+"gentle_cards": [&"rest", &"tap"],
+"id": &"catfish",
+"mutation_range": Vector2i(1, 2),
+"size_range": Vector2(1, 1.4),
+"stability": 0.75,
+"stamina_range": Vector2(90, 120),
+"temperament": 0.75,
+"weight_range": Vector2(1.5, 3)
+}, {
+"aggressive_cards": [&"hold", &"double"],
+"base_price": 1,
+"gentle_cards": [&"rest", &"tap"],
+"id": &"crucian_carp",
+"mutation_range": Vector2i(1, 2),
+"size_range": Vector2(0.8, 1.1),
+"stability": 0.85,
+"stamina_range": Vector2(70, 90),
+"temperament": 0.15,
+"weight_range": Vector2(0.8, 1.5)
+}, {
+"aggressive_cards": [&"double", &"triple"],
+"base_price": 3,
+"gentle_cards": [&"tap", &"rest"],
+"id": &"snakehead",
+"mutation_range": Vector2i(2, 4),
+"size_range": Vector2(1.2, 1.6),
+"stability": 0.15,
+"stamina_range": Vector2(110, 140),
+"temperament": 0.9,
+"weight_range": Vector2(2, 4)
+}, {
+"aggressive_cards": [&"double", &"hold"],
+"base_price": 2,
+"gentle_cards": [&"tap", &"rest"],
+"id": &"stream_trout",
+"mutation_range": Vector2i(2, 3),
+"size_range": Vector2(0.9, 1.2),
+"stability": 0.25,
+"stamina_range": Vector2(80, 105),
+"temperament": 0.25,
+"weight_range": Vector2(1, 2)
+}]
+rod_records = [{
+"cast_pattern": [&"tap", &"double", &"triple", &"rest"],
+"damage_multiplier": 1.55,
+"id": &"responsive",
+"price": 1,
+"reel_pattern": [&"triple", &"double", &"tap", &"hold"],
+"specialist_cards": [&"double", &"triple"]
+}, {
+"cast_pattern": [&"hold", &"rest", &"tap", &"tap"],
+"damage_multiplier": 1.35,
+"id": &"steady",
+"price": 0,
+"reel_pattern": [&"tap", &"tap", &"hold", &"rest"],
+"specialist_cards": [&"tap", &"hold"]
+}]
+environment_records = [{
+"beats_per_segment": 4,
+"bite_base_chance": 0.2,
+"bite_good_bonus": 0.05,
+"bite_perfect_bonus": 0.15,
+"bpm": 30,
+"fish_weights": {&"catfish": 0.2, &"crucian_carp": 0.5, &"snakehead": 0.1, &"stream_trout": 0.2},
+"id": &"lake",
+"max_wait_us": 25000000,
+"min_wait_us": 10000000,
+"perfect_bonus_beats": 1,
+"waiting_card": &"tap"
+}, {
+"beats_per_segment": 4,
+"bite_base_chance": 0.2,
+"bite_good_bonus": 0.05,
+"bite_perfect_bonus": 0.15,
+"bpm": 50,
+"fish_weights": {&"catfish": 0.2, &"crucian_carp": 0.1, &"snakehead": 0.4, &"stream_trout": 0.3},
+"id": &"river",
+"max_wait_us": 25000000,
+"min_wait_us": 10000000,
+"perfect_bonus_beats": 1,
+"waiting_card": &"double"
+}]

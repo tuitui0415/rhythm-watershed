@@ -1,0 +1,10 @@
+.worktrees/
+.superpowers/
+.DS_Store
+**/.DS_Store
+CODEX_CONTINUE.md
+builds/
+media/*.mp4
+/节奏流域/
+*.zip
+*.mp4

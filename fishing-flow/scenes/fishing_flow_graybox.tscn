@@ -1,0 +1,117 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/presentation/fishing_scene_adapter.gd" id="1_adapter"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+size = Vector2(18, 12)
+
+[sub_resource type="StandardMaterial3D" id="WaterMaterial"]
+albedo_color = Color(0.08, 0.32, 0.48, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_canoe"]
+size = Vector3(2.8, 0.45, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="CanoeMaterial"]
+albedo_color = Color(0.35, 0.16, 0.06, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rod"]
+top_radius = 0.035
+bottom_radius = 0.055
+height = 3.2
+
+[sub_resource type="StandardMaterial3D" id="RodMaterial"]
+albedo_color = Color(0.18, 0.12, 0.08, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_float"]
+radius = 0.16
+height = 0.32
+
+[sub_resource type="StandardMaterial3D" id="FloatMaterial"]
+albedo_color = Color(0.94, 0.25, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_card"]
+size = Vector3(1.0, 0.12, 1.25)
+
+[sub_resource type="StandardMaterial3D" id="CardMaterial"]
+albedo_color = Color(0.91, 0.84, 0.66, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stamina"]
+size = Vector3(2.2, 0.18, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StaminaMaterial"]
+albedo_color = Color(0.31, 0.82, 0.65, 1)
+
+[node name="FishingFlowGraybox" type="Node3D"]
+script = ExtResource("1_adapter")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 8.8, 11.5)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -30, 0)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="Water" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_water")
+material_override = SubResource("WaterMaterial")
+
+[node name="Canoe" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.32, 1.1)
+mesh = SubResource("BoxMesh_canoe")
+material_override = SubResource("CanoeMaterial")
+
+[node name="Rod" type="MeshInstance3D" parent="."]
+position = Vector3(0.95, 1.5, 1.1)
+rotation_degrees = Vector3(48, 0, -18)
+mesh = SubResource("CylinderMesh_rod")
+material_override = SubResource("RodMaterial")
+
+[node name="Float" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.18, -2.5)
+mesh = SubResource("SphereMesh_float")
+material_override = SubResource("FloatMaterial")
+
+[node name="CardRow" type="Node3D" parent="."]
+position = Vector3(0, 0.75, -0.65)
+
+[node name="Card0" type="MeshInstance3D" parent="CardRow"]
+mesh = SubResource("BoxMesh_card")
+material_override = SubResource("CardMaterial")
+
+[node name="Card1" type="MeshInstance3D" parent="CardRow"]
+mesh = SubResource("BoxMesh_card")
+material_override = SubResource("CardMaterial")
+
+[node name="Card2" type="MeshInstance3D" parent="CardRow"]
+mesh = SubResource("BoxMesh_card")
+material_override = SubResource("CardMaterial")
+
+[node name="Card3" type="MeshInstance3D" parent="CardRow"]
+mesh = SubResource("BoxMesh_card")
+material_override = SubResource("CardMaterial")
+
+[node name="PlayerStamina" type="MeshInstance3D" parent="."]
+position = Vector3(-3.1, 2.6, -1.2)
+mesh = SubResource("BoxMesh_stamina")
+material_override = SubResource("StaminaMaterial")
+
+[node name="FishStamina" type="MeshInstance3D" parent="."]
+position = Vector3(3.1, 2.6, -1.2)
+mesh = SubResource("BoxMesh_stamina")
+material_override = SubResource("StaminaMaterial")
+
+[node name="HookedCue" type="Label3D" parent="."]
+position = Vector3(0, 3.5, -1.0)
+text = "上钩啦！"
+font_size = 96
+outline_size = 10
+modulate = Color(1, 0.9, 0.27, 1)
+visible = false
+
+[node name="HookedCueTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="HookedCueTimer" to="." method="_on_hooked_cue_timer_timeout"]

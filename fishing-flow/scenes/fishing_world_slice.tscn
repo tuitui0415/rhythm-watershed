@@ -1,0 +1,570 @@
+[gd_scene format=4 uid="uid://dnpi5yc4yeb4i"]
+
+[ext_resource type="Shader" uid="uid://dp08ipropdm5r" path="res://shaders/stylized_water.gdshader" id="1_osmab"]
+[ext_resource type="Script" uid="uid://dtygdqijxk414" path="res://scripts/world/fishing_environment_zone_3d.gd" id="2_ndeye"]
+[ext_resource type="Script" uid="uid://cuftsdt7y61dn" path="res://scripts/world/fishing_environment_profile.gd" id="3_2nhhm"]
+[ext_resource type="Script" uid="uid://c7oajtvpt4vjn" path="res://scripts/world/fishing_environment_blend_controller.gd" id="4_jxdn1"]
+[ext_resource type="Script" uid="uid://bic46qgu7wlfy" path="res://scripts/world/canoe_controller.gd" id="5_0c5l0"]
+[ext_resource type="Script" uid="uid://weets2oeuqf7" path="res://scripts/world/selectable_fishing_rod_3d.gd" id="6_4w7cg"]
+[ext_resource type="Script" uid="uid://dr3rhythmcrd" path="res://scripts/presentation/rhythm_card_rail_3d.gd" id="7_b6rn8"]
+[ext_resource type="Script" uid="uid://dv3rhythmcrd" path="res://scripts/presentation/rhythm_card_view_3d.gd" id="8_8eaol"]
+[ext_resource type="Script" uid="uid://dp3du6l5pbn7l" path="res://scripts/presentation/fishing_tension_meter_3d.gd" id="9_0fr1s"]
+[ext_resource type="Script" uid="uid://cwwkur28tydvc" path="res://scripts/presentation/fishing_first_person_rig_3d.gd" id="10_yx6ai"]
+[ext_resource type="Script" uid="uid://c1huvc80gvrn1" path="res://scripts/presentation/fishing_line_3d.gd" id="11_4lbcs"]
+[ext_resource type="Script" uid="uid://dqgxlo8d7ec87" path="res://scripts/presentation/fishing_audio_guide.gd" id="12_osdt2"]
+[ext_resource type="Script" uid="uid://bkmxnq2b0kbaj" path="res://scripts/presentation/fishing_demo_presenter.gd" id="13_o6t70"]
+[ext_resource type="Script" uid="uid://uftdy72a1sf6" path="res://scripts/world/fishing_world_demo_content.gd" id="14_7enxf"]
+[ext_resource type="Script" uid="uid://dn2usgx2n3lfv" path="res://scripts/world/fishing_world_controller.gd" id="15_evcie"]
+[ext_resource type="Script" path="res://scripts/presentation/fish_model_host_3d.gd" id="16_fish_host"]
+[ext_resource type="Script" path="res://scripts/presentation/caught_fish_result_presenter_3d.gd" id="17_caught_presenter"]
+[ext_resource type="Resource" path="res://data/demo_fish_presentation_catalog.tres" id="18_fish_catalog"]
+
+[sub_resource type="Environment" id="Environment_osmab"]
+background_mode = 1
+background_color = Color(0.5686275, 0.77254903, 0.84705883, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8509804, 0.93333334, 0.9529412, 1)
+ambient_light_energy = 0.75
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_ndeye"]
+data = PackedByteArray("AAABAAMABQAHAAkACwANAA8AEQATABQAFgAYABoAHAAeACAAIgAkACYAJwApACsALQAvADEAMwA1ADcAOAA6ADwAPgBAAEIARABGAEcASQBLAE0ATwBRAFMAVQBWAFgAWgBcAF4AYABiAGMAZQBnAGkAawBtAG4AcAByAHQAdgB3AHkAewB9AH8AgQCCAIQAhgCIAIkAiwCNAI8AkQCSAJQAlgCYAJkAmwCdAJ8AoACiAKQApgCnAKkAqwCtAK4AsACyALMAtQC3ALgAugC8AL0AvwDBAMIAxADGAMcAyQDLAMwAzgDQANEA0wDUANYA2ADZANsA3ADeAOAA4QDjAOQA5gDnAOkA6wDsAO4A7wDxAPIA9AD1APcA+AD6APsA/QD+AAABAQECAQQBBQEHAQgBCgELAQwBDgEPAREBEgETARUBFgEYARkBGgEcAR0BHgEgASEBIgEjASUBJgEnASkBKgErASwBLgEvATABMQEzATQBNQE2ATcBOQE6ATsBPAE9AT8BQAFBAUIBQwFEAUUBRgFIAUkBSgFLAUwBTQFOAU8BUAFRAVIBUwFUAVUBVgFXAVgBWQFaAVsBXAFdAV4BXwFgAWEBYgFjAWMBZAFlAWYBZwFoAWkBaQFqAWsBbAFtAW4BbgFvAXABcQFxAXIBcwF0AXQBdQF2AXcBdwF4AXkBeQF6AXsBewF8AX0BfQF+AX4BfwGAAYABgQGBAYIBggGDAYQBhAGFAYUBhgGGAYcBhwGIAYgBiQGJAYkBigGKAYsBiwGMAYwBjAGNAY0BjQGOAY4BjwGPAY8BjwGQAZABkAGRAZEBkQGRAZIBkgGSAZIBkwGTAZMBkwGTAZQBlAGUAZQBlAGUAZUBlQGVAZUBlQGVAZUBlQGVAZUBlgGWAZYBlgGWAZYBlgGWAZYBlgGWAZYBlgGWAZYBlQGVAZUBlQGVAZUBlQGVAZUBlQGUAZQBlAGUAZQBlAGUAZMBkwGTAZMBkwGSAZIBkgGSAZEBkQGRAZEBkAGQAZABjwGPAY8BjwGOAY4BjgGNAY0BjQGMAYwBiwGLAYsBigGKAYkBiQGJAYgBiAGHAYcBhgGGAYUBhQGEAYQBhAGDAYMBggGBAYEBgAGAAX8BfwF+AX4BfQF9AXwBewF7AXoBegF5AXgBeAF3AXcBdgF1AXUBdAFzAXMBcgFxAXEBcAFvAW8BbgFtAW0BbAFrAWoBagFpAWgBZwFnAWYBZQFkAWQBYwFiAWEBYQFgAV8BXgFdAV0BXAFbAVoBWQFZAVgBVwFWAVUBVAFUAVMBUgFRAVABTwFOAU4BTQFMAUsBSgFJAUgBRwFGAUYBRQFEAUMBQgFBAUABPwE+AT0BPAE7AToBOgE5ATgBNwE2ATUBNAEzATIBMQEwAS8BLgEtASwBKwEqASkBKAEnASYBJQEkASMBIgEhASABHwEeAR0BHAEbARoBGQEYARcBFgEVARQBEwESAREBEAEPAQ4BDQEMAQsBCgEJAQgBBwEGAQUBBAEDAQIBAQEAAf8A/gD9APwA+wD6APkA+AD3APYA9QD0APMA8gDwAO8A7gDtAOwA6wDqAOkA6ADnAOYA5QDkAOMA4gDhAOAA3wDeAN0A3ADbANoA2QDYANcA1gDVANQA0wDSANEA0ADPAM4AzQDMAMsAygDJAMgAyADHAMYAxQDEAMMAwgDBAMAAvwC+AL0AvAC7ALoAuQC4ALcAtwC2ALUAtACzALIAsQCwAK8ArgCtAK0ArACrAKoAqQCoAKcApgCmAKUApACjAKIAoQChAKAAnwCeAJ0AnACcAJsAmgCZAJgAmACXAJYAlQCUAJQAkwCSAJEAkQCQAI8AjgCOAI0AjACMAIsAigCJAIkAiACHAIcAhgCFAIUAhACDAIMAggCBAIEAgAB/AH8AfgB+AH0AfAB8AHsAewB6AHoAeQB4AHgAdwB3AHYAdgB1AHUAdAB0AHMAcwByAHIAcQBxAHAAcABvAG8AbgBuAG4AbQBtAGwAbABsAGsAawBqAGoAagBpAGkAaQBoAGgAaABnAGcAZwBnAGYAZgBmAGUAZQBlAGUAZABkAGQAZABkAGMAYwBjAGMAYwBiAGIAYgBiAGIAYgBiAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBiAGIAYgBiAGIAYgBiAGMAYwBjAGMAYwBkAGQAZABkAGQAZQBlAGUAZgBmAGYAZgBnAGcAZwBoAGgAaABpAGkAaQBqAGoAawBrAGsAbABsAG0AbQBtAG4AbgBvAG8AcABwAHEAcQByAHIAcwBzAHQAdAB1AHYAdgB3AHcAeAB5AHkAegB6AHsAfAB8AH0AfgB+AH8AgACAAIEAggCCAIMAhACFAIUAhgCHAIgAiACJAIoAiwCMAIwAjQCOAI8AkACRAJEAkgCTAJQAlQCWAJcAmACZAJkAmgCbAJwAnQCeAJ8AoAChAKIAowCkAKUApgCnAKgAqQCqAKsArACtAK4ArwCwALIAswC0ALUAtgC3ALgAuQC6ALwAvQC+AL8AwADBAMMAxADFAMYAxwDIAMoAywDMAM0AzwDQANEA0gDUANUA1gDXANkA2gDbAN0A3gDfAOEA4gDjAOUA5gDnAOkA6gDrAO0A7gDvAPEA8gD0APUA9gD4APkA+wD8AP0A/wAAAQIBAwEFAQYBCAEJAQoBDAENAQ8BEAESARMBFQEWARgBGQEbARwBHgEfASEBIwEkASYBJwEpASoBLAEtAS8BMQEyATQBNQE3ATgBOgE8AT0BPwFAAUIBRAFFAUcBSAFKAUwBTQFPAVEBUgFUAVYBVwFZAVoBXAFeAV8BYQFjAWQBZgFoAWkBawFtAW4BcAFyAXQBdQF3AXkBegF8AX4BfwGBAYMBhQGGAYgBigGLAY0BjwGQAZIBlAGWAZcBmQGbAZwBngGgAaIBowGlAacBqQGqAawBrgGvAbEBswG1AbYBuAG6AbwBvQG/AcEBwgHEAcYByAHJAcsBzQHPAdAB0gHUAdYB1wHZAdsB3AHeAeAB4gHjAeUB5wHoAeoB7AHuAe8B8QHzAfQB9gH4AfoB+wH9Af8BAAICAgQCBgIHAgkCCwIMAg4CEAIRAhMCFQIWAhgCGgIbAh0CHwIgAiICJAIlAicCKQIqAiwCLgIvAjECMwI0AjYCNwI5AjsCPAI+AkACQQJDAkQCRgJIAkkCSwJMAk4CUAJRAlMCVAJWAlcCWQJaAlwCXgJfAmECYgJkAmUCZwJoAmoCawJtAm4CcAJxAnMCdAJ2AncCeQJ6AnwCfQJ+AoACgQKDAoQChgKHAogCigKLAo0CjgKPApECkgKUApUClgKYApkCmgKcAp0CngKgAqECogKkAqUCpgKoAqkCqgKrAq0CrgKvArACsgKzArQCtQK3ArgCuQK6ArsCvQK+Ar8CwALBAsICxALFAsYCxwLIAskCygLLAswCzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAucC6ALpAuoC6wLsAu0C7gLuAu8C8ALxAvIC8wLzAvQC9QL2AvcC9wL4AvkC+gL6AvsC/AL8Av0C/gL/Av8CAAMBAwEDAgMDAwMDBAMEAwUDBgMGAwcDBwMIAwgDCQMKAwoDCwMLAwwDDAMNAw0DDgMOAw8DDwMPAxADEAMRAxEDEgMSAxIDEwMTAxQDFAMUAxUDFQMVAxYDFgMWAxYDFwMXAxcDGAMYAxgDGAMYAxkDGQMZAxkDGQMaAxoDGgMaAxoDGgMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxoDGgMaAxoDGgMaAxoDGQMZAxkDGQMZAxgDGAMYAxgDFwMXAxcDFwMWAxYDFgMVAxUDFQMUAxQDFAMTAxMDEwMSAxIDEQMRAxEDEAMQAw8DDwMOAw4DDgMNAw0DDAMMAwsDCwMKAwoDCQMJAwgDBwMHAwYDBgMFAwUDBAMDAwMDAgMCAwEDAAMAA/8C/gL+Av0C/AL8AvsC+gL6AvkC+AL3AvcC9gL1AvQC9ALzAvIC8QLxAvAC7wLuAu0C7QLsAusC6gLpAukC6ALnAuYC5QLkAuMC4gLiAuEC4ALfAt4C3QLcAtsC2gLZAtgC1wLWAtUC1ALUAtMC0gLRAtACzwLOAs0CzALLAskCyALHAsYCxQLEAsMCwgLBAsACvwK+Ar0CvAK7AroCuAK3ArYCtQK0ArMCsgKxAq8CrgKtAqwCqwKqAqkCpwKmAqUCpAKjAqICoAKfAp4CnQKcApoCmQKYApcClgKUApMCkgKRAo8CjgKNAowCigKJAogChwKFAoQCgwKCAoACfwJ+An0CewJ6AnkCeAJ2AnUCdAJyAnECcAJuAm0CbAJrAmkCaAJnAmUCZAJjAmECYAJfAl0CXAJbAloCWAJXAlYCVAJTAlICUAJPAk4CTAJLAkoCSAJHAkYCRAJDAkICQAI/Aj4CPAI7AjoCOAI3AjYCNAIzAjICMAIvAi0CLAIrAikCKAInAiUCJAIjAiECIAIfAh0CHAIbAhkCGAIXAhUCFAITAhECEAIPAg4CDAILAgoCCAIHAgYCBAIDAgICAAL/Af4B/AH7AfoB+QH3AfYB9QHzAfIB8QHwAe4B7QHsAeoB6QHoAecB5QHkAeMB4gHgAd8B3gHdAdsB2gHZAdgB1gHVAdQB0wHRAdABzwHOAc0BywHKAckByAHHAcUBxAHDAcIBwQHAAb4BvQG8AbsBugG5AbgBtgG1AbQBswGyAbEBsAGvAa0BrAGrAaoBqQGoAacBpgGlAaQBowGiAaEBnwGeAZ0BnAGbAZoBmQGYAZcBlgGVAZQBkwGSAZEBkAGPAY4BjQGNAYwBiwGKAYkBiAGHAYYBhQGEAYMBggGCAYEBgAF/AX4BfQF8AXwBewF6AXkBeAF3AXcBdgF1AXQBcwFzAXIBcQFwAXABbwFuAW0BbQFsAWsBawFqAWkBaAFoAWcBZgFmAWUBZAFkAWMBYwFiAWEBYQFgAWABXwFeAV4BXQFdAVwBXAFbAVoBWgFZAVkBWAFYAVcBVwFWAVYBVgFVAVUBVAFUAVMBUwFTAVIBUgFRAVEBUQFQAVABTwFPAU8BTgFOAU4BTQFNAU0BTQFMAUwBTAFMAUsBSwFLAUsBSgFKAUoBSgFKAUkBSQFJAUkBSQFJAUgBSAFIAUgBSAFIAUgBSAFIAUcBRwFHAUcBRwFHAUcBRwFHAUcBRwFHAUcBRwFHAUcBRwFHAUcBSAFIAUgBSAFIAUgBSAFIAUgBSQFJAUkBSQFJAUkBSgFKAUoBSgFKAUsBSwFLAUsBTAFMAUwBTAFNAU0BTQFNAU4BTgFOAU8BTwFPAVABUAFRAVEBUQFSAVIBUwFTAVMBVAFUAVUBVQFWAVYBVgFXAVcBWAFYAVkBWQFaAVoBWwFcAVwBXQFdAV4BXgFfAWABYAFhAWEBYgFjAWMBZAFkAWUBZgFmAWcBaAFoAWkBagFrAWsBbAFtAW0BbgFvAXABcAFxAXIBcwFzAXQBdQF2AXcBdwF4AXkBegF7AXwBfAF9AX4BfwGAAYEBggGCAYMBhAGFAYYBhwGIAYkBigGLAYwBjQGNAY4BjwGQAZEBkgGTAZQBlQGWAZcBmAGZAZoBmwGcAZ0BngGfAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrwGwAbEBsgGzAbQBtQG2AbgBuQG6AbsBvAG9Ab4BwAHBAcIBwwHEAcUBxwHIAckBygHLAc0BzgHPAdAB0QHTAdQB1QHWAdgB2QHaAdsB3QHeAd8B4AHiAeMB5AHlAecB6AHpAeoB7AHtAe4B8AHxAfIB8wH1AfYB9wH5AfoB+wH8Af4B/wEAAgICAwIEAgYCBwIIAgoCCwIMAg4CDwIQAhECEwIUAhUCFwIYAhkCGwIcAh0CHwIgAiECIwIkAiUCJwIoAikCKwIsAi0CLwIwAjICMwI0AjYCNwI4AjoCOwI8Aj4CPwJAAkICQwJEAkYCRwJIAkoCSwJMAk4CTwJQAlICUwJUAlYCVwJYAloCWwJcAl0CXwJgAmECYwJkAmUCZwJoAmkCawJsAm0CbgJwAnECcgJ0AnUCdgJ4AnkCegJ7An0CfgJ/AoACggKDAoQChQKHAogCiQKKAowCjQKOAo8CkQKSApMClAKWApcCmAKZApoCnAKdAp4CnwKgAqICowKkAqUCpgKnAqkCqgKrAqwCrQKuAq8CsQKyArMCtAK1ArYCtwK4AroCuwK8Ar0CvgK/AsACwQLCAsMCxALFAsYCxwLIAskCywLMAs0CzgLPAtAC0QLSAtMC1ALUAtUC1gLXAtgC2QLaAtsC3ALdAt4C3wLgAuEC4gLiAuMC5ALlAuYC5wLoAukC6QLqAusC7ALtAu0C7gLvAvAC8QLxAvIC8wL0AvQC9QL2AvcC9wL4AvkC+gL6AvsC/AL8Av0C/gL+Av8CAAMAAwEDAgMCAwMDAwMEAwUDBQMGAwYDBwMHAwgDCQMJAwoDCgMLAwsDDAMMAw0DDQMOAw4DDgMPAw8DEAMQAxEDEQMRAxIDEgMTAxMDEwMUAxQDFAMVAxUDFQMWAxYDFgMXAxcDFwMXAxgDGAMYAxgDGQMZAxkDGQMZAxoDGgMaAxoDGgMaAxoDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMbAxsDGwMaAxoDGgMaAxoDGgMZAxkDGQMZAxkDGAMYAxgDGAMYAxcDFwMXAxYDFgMWAxYDFQMVAxUDFAMUAxQDEwMTAxIDEgMSAxEDEQMQAxADDwMPAw8DDgMOAw0DDQMMAwwDCwMLAwoDCgMJAwgDCAMHAwcDBgMGAwUDBAMEAwMDAwMCAwEDAQMAA/8C/wL+Av0C/AL8AvsC+gL6AvkC+AL3AvcC9gL1AvQC8wLzAvIC8QLwAu8C7gLuAu0C7ALrAuoC6QLoAucC5wLmAuUC5ALjAuIC4QLgAt8C3gLdAtwC2wLaAtkC2ALXAtYC1QLUAtMC0gLRAtACzwLOAswCywLKAskCyALHAsYCxQLEAsICwQLAAr8CvgK9ArsCugK5ArgCtwK1ArQCswKyArACrwKuAq0CqwKqAqkCqAKmAqUCpAKiAqECoAKeAp0CnAKaApkCmAKWApUClAKSApECjwKOAo0CiwKKAogChwKGAoQCgwKBAoACfgJ9AnwCegJ5AncCdgJ0AnMCcQJwAm4CbQJrAmoCaAJnAmUCZAJiAmECXwJeAlwCWgJZAlcCVgJUAlMCUQJQAk4CTAJLAkkCSAJGAkQCQwJBAkACPgI8AjsCOQI3AjYCNAIzAjECLwIuAiwCKgIpAicCJQIkAiICIAIfAh0CGwIaAhgCFgIVAhMCEQIQAg4CDAILAgkCBwIGAgQCAgIAAv8B/QH7AfoB+AH2AfQB8wHxAe8B7gHsAeoB6AHnAeUB4wHiAeAB3gHcAdsB2QHXAdYB1AHSAdABzwHNAcsByQHIAcYBxAHCAcEBvwG9AbwBugG4AbYBtQGzAbEBrwGuAawBqgGpAacBpQGjAaIBoAGeAZwBmwGZAZcBlgGUAZIBkAGPAY0BiwGKAYgBhgGFAYMBgQF/AX4BfAF6AXkBdwF1AXQBcgFwAW4BbQFrAWkBaAFmAWQBYwFhAV8BXgFcAVoBWQFXAVYBVAFSAVEBTwFNAUwBSgFIAUcBRQFEAUIBQAE/AT0BPAE6ATgBNwE1ATQBMgExAS8BLQEsASoBKQEnASYBJAEjASEBHwEeARwBGwEZARgBFgEVARMBEgEQAQ8BDQEMAQoBCQEIAQYBBQEDAQIBAAH/AP0A/AD7APkA+AD2APUA9ADyAPEA7wDuAO0A6wDqAOkA5wDmAOUA4wDiAOEA3wDeAN0A2wDaANkA1wDWANUA1ADSANEA0ADPAM0AzADLAMoAyADHAMYAxQDEAMMAwQDAAL8AvgC9ALwAugC5ALgAtwC2ALUAtACzALIAsACvAK4ArQCsAKsAqgCpAKgApwCmAKUApACjAKIAoQCgAJ8AngCdAJwAmwCaAJkAmQCYAJcAlgCVAJQAkwCSAJEAkQCQAI8AjgCNAIwAjACLAIoAiQCIAIgAhwCGAIUAhQCEAIMAggCCAIEAgACAAH8AfgB+AH0AfAB8AHsAegB6AHkAeQB4AHcAdwB2AHYAdQB0AHQAcwBzAHIAcgBxAHEAcABwAG8AbwBuAG4AbQBtAG0AbABsAGsAawBrAGoAagBpAGkAaQBoAGgAaABnAGcAZwBmAGYAZgBmAGUAZQBlAGQAZABkAGQAZABjAGMAYwBjAGMAYgBiAGIAYgBiAGIAYgBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYQBhAGEAYgBiAGIAYgBiAGIAYgBjAGMAYwBjAGMAZABkAGQAZABkAGUAZQBlAGUAZgBmAGYAZwBnAGcAZwBoAGgAaABpAGkAaQBqAGoAagBrAGsAbABsAGwAbQBtAG4AbgBuAG8AbwBwAHAAcQBxAHIAcgBzAHMAdAB0AHUAdQB2AHYAdwB3AHgAeAB5AHoAegB7AHsAfAB8AH0AfgB+AH8AfwCAAIEAgQCCAIMAgwCEAIUAhQCGAIcAhwCIAIkAiQCKAIsAjACMAI0AjgCOAI8AkACRAJEAkgCTAJQAlACVAJYAlwCYAJgAmQCaAJsAnACcAJ0AngCfAKAAoQChAKIAowCkAKUApgCmAKcAqACpAKoAqwCsAK0ArQCuAK8AsACxALIAswC0ALUAtgC3ALcAuAC5ALoAuwC8AL0AvgC/AMAAwQDCAMMAxADFAMYAxwDIAMgAyQDKAMsAzADNAM4AzwDQANEA0gDTANQA1QDWANcA2ADZANoA2wDcAN0A3gDfAOAA4QDiAOMA5ADlAOYA5wDoAOkA6gDrAOwA7QDuAO8A8ADyAPMA9AD1APYA9wD4APkA+gD7APwA/QD+AP8AAAEBAQIBAwEEAQUBBgEHAQgBCQEKAQsBDAENAQ4BDwEQAREBEgETARQBFQEWARcBGAEZARoBGwEcAR0BHgEfASABIQEiASMBJAElASYBJwEoASkBKgErASwBLQEuAS8BMAExATIBMwE0ATUBNgE3ATgBOQE6AToBOwE8AT0BPgE/AUABQQFCAUMBRAFFAUYBRgFHAUgBSQFKAUsBTAFNAU4BTgFPAVABUQFSAVMBVAFUAVUBVgFXAVgBWQFZAVoBWwFcAV0BXQFeAV8BYAFhAWEBYgFjAWQBZAFlAWYBZwFnAWgBaQFqAWoBawFsAW0BbQFuAW8BbwFwAXEBcQFyAXMBcwF0AXUBdQF2AXcBdwF4AXgBeQF6AXoBewF7AXwBfQF9AX4BfgF/AX8BgAGAAYEBgQGCAYMBgwGEAYQBhAGFAYUBhgGGAYcBhwGIAYgBiQGJAYkBigGKAYsBiwGLAYwBjAGNAY0BjQGOAY4BjgGPAY8BjwGPAZABkAGQAZEBkQGRAZEBkgGSAZIBkgGTAZMBkwGTAZMBlAGUAZQBlAGUAZQBlAGVAZUBlQGVAZUBlQGVAZUBlQGVAZYBlgGWAZYBlgGWAZYBlgGWAZYBlgGWAZYBlgGWAZUBlQGVAZUBlQGVAZUBlQGVAZUBlAGUAZQBlAGUAZQBkwGTAZMBkwGTAZIBkgGSAZIBkQGRAZEBkQGQAZABkAGPAY8BjwGPAY4BjgGNAY0BjQGMAYwBjAGLAYsBigGKAYkBiQGJAYgBiAGHAYcBhgGGAYUBhQGEAYQBgwGCAYIBgQGBAYABgAF/AX4BfgF9AX0BfAF7AXsBegF5AXkBeAF3AXcBdgF1AXQBdAFzAXIBcQFxAXABbwFuAW4BbQFsAWsBagFpAWkBaAFnAWYBZQFkAWMBYwFiAWEBYAFfAV4BXQFcAVsBWgFZAVgBVwFWAVUBVAFTAVIBUQFQAU8BTgFNAUwBSwFKAUkBSAFGAUUBRAFDAUIBQQFAAT8BPQE8ATsBOgE5ATcBNgE1ATQBMwExATABLwEuASwBKwEqASkBJwEmASUBIwEiASEBIAEeAR0BHAEaARkBGAEWARUBEwESAREBDwEOAQwBCwEKAQgBBwEFAQQBAgEBAQAB/gD9APsA+gD4APcA9QD0APIA8QDvAO4A7ADrAOkA5wDmAOQA4wDhAOAA3gDcANsA2QDYANYA1ADTANEA0ADOAMwAywDJAMcAxgDEAMIAwQC/AL0AvAC6ALgAtwC1ALMAsgCwAK4ArQCrAKkApwCmAKQAogCgAJ8AnQCbAJkAmACWAJQAkgCRAI8AjQCLAIkAiACGAIQAggCBAH8AfQB7AHkAdwB2AHQAcgBwAG4AbQBrAGkAZwBlAGMAYgBgAF4AXABaAFgAVgBVAFMAUQBPAE0ASwBJAEcARgBEAEIAQAA+ADwAOgA4ADcANQAzADEALwAtACsAKQAnACYAJAAiACAAHgAcABoAGAAWABQAEwARAA8ADQALAAkABwAFAAMAAQAAAP///f/7//n/9//1//P/8f/v/+3/7P/q/+j/5v/k/+L/4P/e/9z/2v/Z/9f/1f/T/9H/z//N/8v/yf/I/8b/xP/C/8D/vv+8/7r/uf+3/7X/s/+x/6//rf+r/6r/qP+m/6T/ov+g/57/nf+b/5n/l/+V/5P/kv+Q/47/jP+K/4n/h/+F/4P/gf9//37/fP96/3j/d/91/3P/cf9v/27/bP9q/2j/Z/9l/2P/Yf9g/17/XP9a/1n/V/9V/1P/Uv9Q/07/Tf9L/0n/SP9G/0T/Q/9B/z//Pv88/zr/Of83/zX/NP8y/zD/L/8t/yz/Kv8o/yf/Jf8k/yL/IP8f/x3/HP8a/xn/F/8V/xT/Ev8R/w//Dv8M/wv/Cf8I/wb/Bf8D/wL/AP///v7+/P77/vn++P72/vX+9P7y/vH+7/7u/u3+6/7q/uj+5/7m/uT+4/7i/uD+3/7e/t3+2/7a/tn+1/7W/tX+1P7S/tH+0P7P/s3+zP7L/sr+yf7H/sb+xf7E/sP+wf7A/r/+vv69/rz+u/66/rj+t/62/rX+tP6z/rL+sf6w/q/+rv6t/qz+q/6q/qn+qP6n/qb+pf6k/qP+ov6h/qD+n/6e/p3+nf6c/pv+mv6Z/pj+l/6X/pb+lf6U/pP+kv6S/pH+kP6P/o/+jv6N/oz+jP6L/or+if6J/oj+h/6H/ob+hf6F/oT+g/6D/oL+gv6B/oD+gP5//n/+fv5+/n3+fP58/nv+e/56/nr+ef55/nj+eP53/nf+d/52/nb+df51/nT+dP50/nP+c/5z/nL+cv5x/nH+cf5x/nD+cP5w/m/+b/5v/m/+bv5u/m7+bv5t/m3+bf5t/m3+bP5s/mz+bP5s/mz+a/5r/mv+a/5r/mv+a/5r/mv+a/5q/mr+av5q/mr+av5q/mr+av5q/mr+av5q/mr+av5r/mv+a/5r/mv+a/5r/mv+a/5r/mz+bP5s/mz+bP5s/mz+bf5t/m3+bf5t/m7+bv5u/m7+b/5v/m/+b/5w/nD+cP5x/nH+cf5x/nL+cv5y/nP+c/5z/nT+dP51/nX+df52/nb+d/53/nf+eP54/nn+ef56/nr+e/57/nz+fP58/n3+ff5+/n/+f/6A/oD+gf6B/oL+gv6D/oP+hP6F/oX+hv6G/of+iP6I/on+if6K/ov+i/6M/o3+jf6O/o/+j/6Q/pH+kf6S/pP+k/6U/pX+lv6W/pf+mP6Z/pn+mv6b/pz+nP6d/p7+n/6f/qD+of6i/qP+o/6k/qX+pv6n/qf+qP6p/qr+q/6s/qz+rf6u/q/+sP6x/rL+sv6z/rT+tf62/rf+uP65/rr+uv67/rz+vf6+/r/+wP7B/sL+w/7E/sX+xv7G/sf+yP7J/sr+y/7M/s3+zv7P/tD+0f7S/tP+1P7V/tb+1/7Y/tn+2v7b/tz+3f7e/t/+4P7h/uL+4/7k/uX+5v7n/uj+6f7q/uv+7P7t/u7+7/7w/vH+8v7z/vT+9f72/vf++P75/vr++/78/v3+/v7//gD/Af8C/wP/BP8F/wb/B/8I/wn/Cv8L/wz/Df8O/xD/Ef8S/xP/FP8V/xb/F/8Y/xn/Gv8b/xz/Hf8e/x//IP8h/yL/I/8k/yX/Jv8n/yj/Kf8q/yv/LP8t/y7/L/8w/zH/Mv8z/zT/Nf82/zf/OP84/zn/Ov87/zz/Pf8+/z//QP9B/0L/Q/9E/0X/Rv9H/0j/Sf9J/0r/S/9M/03/Tv9P/1D/Uf9S/1P/U/9U/1X/Vv9X/1j/Wf9a/1r/W/9c/13/Xv9f/1//YP9h/2L/Y/9k/2T/Zf9m/2f/aP9o/2n/av9r/2z/bP9t/27/b/9v/3D/cf9y/3L/c/90/3T/df92/3f/d/94/3n/ef96/3v/e/98/33/ff9+/3//f/+A/4H/gf+C/4L/g/+E/4T/hf+F/4b/hv+H/4j/iP+J/4n/iv+K/4v/i/+M/4z/jf+N/47/jv+P/4//kP+Q/5H/kf+S/5L/kv+T/5P/lP+U/5T/lf+V/5b/lv+W/5f/l/+X/5j/mP+Y/5n/mf+Z/5n/mv+a/5r/m/+b/5v/m/+c/5z/nP+c/5z/nf+d/53/nf+d/57/nv+e/57/nv+e/57/n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/57/nv+e/57/nv+e/57/nf+d/53/nf+d/5z/nP+c/5z/nP+b/5v/m/+a/5r/mv+a/5n/mf+Z/5j/mP+Y/5f/l/+X/5b/lv+V/5X/lf+U/5T/k/+T/5P/kv+S/5H/kf+Q/5D/j/+P/47/jv+N/43/jP+M/4v/iv+K/4n/if+I/4f/h/+G/4b/hf+E/4T/g/+C/4L/gf+A/4D/f/9+/37/ff98/3v/e/96/3n/eP94/3f/dv91/3T/dP9z/3L/cf9w/2//b/9u/23/bP9r/2r/af9o/2f/Z/9m/2X/ZP9j/2L/Yf9g/1//Xv9d/1z/W/9a/1n/WP9X/1b/Vf9U/1P/Uv9R/1D/Tv9N/0z/S/9K/0n/SP9H/0b/RP9D/0L/Qf9A/z//Pf88/zv/Ov85/zj/Nv81/zT/M/8x/zD/L/8u/yz/K/8q/yn/J/8m/yX/I/8i/yH/H/8e/x3/G/8a/xn/F/8W/xX/E/8S/xH/D/8O/wz/C/8K/wj/B/8F/wT/A/8B/wD//v79/vv++v74/vf+9v70/vP+8f7w/u7+7f7r/ur+6P7n/uX+5P7i/uH+3/7d/tz+2v7Z/tf+1v7U/tP+0f7P/s7+zP7L/sn+yP7G/sT+w/7B/sD+vv68/rv+uf64/rb+tP6z/rH+r/6u/qz+qv6p/qf+pv6k/qL+of6f/p3+nP6a/pj+l/6V/pP+kv6Q/o7+jP6L/on+h/6G/oT+gv6B/n/+ff57/nr+eP52/nX+c/5x/nD+bv5s/mr+af5n/mX+ZP5i/mD+Xv5d/lv+Wf5X/lb+VP5S/lH+T/5N/kv+Sv5I/kb+RP5D/kH+P/4+/jz+Ov44/jf+Nf4z/jH+MP4u/iz+Kv4p/if+Jf4k/iL+IP4e/h3+G/4Z/hj+Fv4U/hL+Ef4P/g3+DP4K/gj+Bv4F/gP+Af4A/v79/P36/fn99/31/fT98v3w/e/97f3r/er96P3m/eX94/3h/eD93v3c/dv92f3X/db91P3S/dH9z/3N/cz9yv3J/cf9xf3E/cL9wP2//b39vP26/bj9t/21/bT9sv2w/a/9rf2s/ar9qf2n/ab9pP2i/aH9n/2e/Zz9m/2Z/Zj9lv2V/ZP9kv2Q/Y/9jf2M/Yr9if2H/Yb9hP2D/YL9gP1//X39fP16/Xn9eP12/XX9c/1y/XH9b/1u/Wz9a/1q/Wj9Z/1m/WT9Y/1i/WD9X/1e/Vz9W/1a/Vj9V/1W/VX9U/1S/VH9UP1O/U39TP1L/Un9SP1H/Ub9Rf1D/UL9Qf1A/T/9Pv08/Tv9Ov05/Tj9N/02/TX9NP0y/TH9MP0v/S79Lf0s/Sv9Kv0p/Sj9J/0m/SX9JP0j/SL9If0g/R/9Hv0d/Rz9G/0a/Rn9Gf0Y/Rf9Fv0V/RT9E/0S/RL9Ef0Q/Q/9Dv0N/Q39DP0L/Qr9Cf0J/Qj9B/0G/Qb9Bf0E/QT9A/0C/QH9Af0A/f/8//z+/P38/fz8/Pz8+/z6/Pr8+fz5/Pj8+Pz3/Pb89vz1/PX89Pz0/PP88/zy/PL88fzx/PH88Pzw/O/87/zu/O787vzt/O387Pzs/Oz86/zr/Ov86vzq/Or86vzp/On86fzo/Oj86Pzo/Oj85/zn/Of85/zn/Ob85vzm/Ob85vzm/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85vzm/Ob85vzm/Ob85vzn/Of85/zn/Of86Pzo/Oj86Pzp/On86fzp/Or86vzq/Ov86/zr/Oz87Pzs/O387fzt/O787vzv/O/87/zw/PD88fzx/PL88vzy/PP88/z0/PT89fz1/Pb89vz3/Pf8+Pz5/Pn8+vz6/Pv8+/z8/P38/fz+/P78//wA/QD9Af0C/QL9A/0E/QT9Bf0G/Qb9B/0I/Qn9Cf0K/Qv9DP0M/Q39Dv0P/Q/9EP0R/RL9E/0T/RT9Ff0W/Rf9F/0Y/Rn9Gv0b/Rz9Hf0e/R79H/0g/SH9Iv0j/ST9Jf0m/Sf9KP0p/Sr9K/0s/Sz9Lf0u/S/9MP0x/TL9M/00/TX9N/04/Tn9Ov07/Tz9Pf0+/T/9QP1B/UL9Q/1E/UX9Rv1I/Un9Sv1L/Uz9Tf1O/U/9Uf1S/VP9VP1V/Vb9V/1Z/Vr9W/1c/V39Xv1g/WH9Yv1j/WT9Zv1n/Wj9af1q/Wz9bf1u/W/9cf1y/XP9dP12/Xf9eP15/Xv9fP19/X79gP2B/YL9g/2F/Yb9h/2I/Yr9i/2M/Y79j/2Q/ZL9k/2U/ZX9l/2Y/Zn9m/2c/Z39n/2g/aH9o/2k/aX9pv2o/an9qv2s/a39rv2w/bH9sv20/bX9tv24/bn9uv28/b39vv3A/cH9wv3E/cX9xv3I/cn9yv3M/c39zv3Q/dH90/3U/dX91/3Y/dn92/3c/d393/3g/eH94/3k/eX95/3o/en96/3s/e397/3w/fH98v30/fX99v34/fn9+v38/f39/v0A/gH+Av4E/gX+Bv4H/gn+Cv4L/g3+Dv4P/hD+Ev4T/hT+Fv4X/hj+Gf4b/hz+Hf4e/iD+If4i/iP+Jf4m/if+KP4q/iv+LP4t/i/+MP4x/jL+M/41/jb+N/44/jn+O/48/j3+Pv4//kD+Qv5D/kT+Rf5G/kf+SP5K/kv+TP5N/k7+T/5Q/lH+U/5U/lX+Vv5X/lj+Wf5a/lv+XP5d/l7+X/5h/mL+Y/5k/mX+Zv5n/mj+af5q/mv+bP5t/m7+b/5w/nH+cv5z/nP+dP51/nb+d/54/nn+ev57/nz+ff5+/n7+f/6A/oH+gv6D/oT+hP6F/ob+h/6I/on+if6K/ov+jP6N/o3+jv6P/pD+kP6R/pL+k/6T/pT+lf6V/pb+l/6Y/pj+mf6a/pr+m/6c/pz+nf6d/p7+n/6f/qD+oP6h/qL+ov6j/qP+pP6k/qX+pv6m/qf+p/6o/qj+qf6p/qr+qv6q/qv+q/6s/qz+rf6t/q3+rv6u/q/+r/6v/rD+sP6x/rH+sf6y/rL+sv6z/rP+s/6z/rT+tP60/rT+tf61/rX+tf62/rb+tv62/rb+t/63/rf+t/63/rf+uP64/rj+uP64/rj+uP64/rj+uf65/rn+uf65/rn+uf65/rn+uf65/rn+uf65/rn+uf65/rn+uf64/rj+uP64/rj+uP64/rj+uP63/rf+t/63/rf+t/62/rb+tv62/rb+tf61/rX+tf60/rT+tP60/rP+s/6z/rP+sv6y/rL+sf6x/rH+sP6w/q/+r/6v/q7+rv6t/q3+rf6s/qz+q/6r/qr+qv6q/qn+qf6o/qj+p/6n/qb+pv6l/qT+pP6j/qP+ov6i/qH+oP6g/p/+n/6e/p3+nf6c/pz+m/6a/pr+mf6Y/pj+l/6W/pX+lf6U/pP+k/6S/pH+kP6Q/o/+jv6N/o3+jP6L/or+if6J/oj+h/6G/oX+hP6E/oP+gv6B/oD+f/5+/n7+ff58/nv+ev55/nj+d/52/nX+dP5z/nP+cv5x/nD+b/5u/m3+bP5r/mr+af5o/mf+Zv5l/mT+Y/5i/mH+X/5e/l3+XP5b/lr+Wf5Y/lf+Vv5V/lT+U/5R/lD+T/5O/k3+TP5L/kr+SP5H/kb+Rf5E/kP+Qv5A/j/+Pv49/jz+O/45/jj+N/42/jX+M/4y/jH+MP4v/i3+LP4r/ir+KP4n/ib+Jf4j/iL+If4g/h7+Hf4c/hv+Gf4Y/hf+Fv4U/hP+Ev4Q/g/+Dv4N/gv+Cv4J/gf+Bv4F/gT+Av4B/gD+/v39/fz9+v35/fj99v31/fT98v3x/fD97/3t/ez96/3p/ej95/3l/eT94/3h/eD93/3d/dz92/3Z/dj91/3V/dT90/3R/dD9zv3N/cz9yv3J/cj9xv3F/cT9wv3B/cD9vv29/bz9uv25/bj9tv21/bT9sv2x/bD9rv2t/az9qv2p/aj9pv2l/aT9o/2h/aD9n/2d/Zz9m/2Z/Zj9l/2V/ZT9k/2S/ZD9j/2O/Yz9i/2K/Yj9h/2G/YX9g/2C/YH9gP1+/X39fP17/Xn9eP13/Xb9dP1z/XL9cf1v/W79bf1s/Wr9af1o/Wf9Zv1k/WP9Yv1h/WD9Xv1d/Vz9W/1a/Vn9V/1W/VX9VP1T/VL9Uf1P/U79Tf1M/Uv9Sv1J/Uj9Rv1F/UT9Q/1C/UH9QP0//T79Pf08/Tv9Ov05/Tj9N/01/TT9M/0y/TH9MP0v/S79Lf0s/Sz9K/0q/Sn9KP0n/Sb9Jf0k/SP9Iv0h/SD9H/0e/R79Hf0c/Rv9Gv0Z/Rj9F/0X/Rb9Ff0U/RP9E/0S/RH9EP0P/Q/9Dv0N/Qz9DP0L/Qr9Cf0J/Qj9B/0G/Qb9Bf0E/QT9A/0C/QL9Af0A/QD9//z+/P78/fz9/Pz8+/z7/Pr8+vz5/Pn8+Pz3/Pf89vz2/PX89fz0/PT88/zz/PL88vzy/PH88fzw/PD87/zv/O/87vzu/O387fzt/Oz87Pzs/Ov86/zr/Or86vzq/On86fzp/On86Pzo/Oj86Pzn/Of85/zn/Of85vzm/Ob85vzm/Ob85vzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/OX85fzl/Ob85vzm/Ob85vzm/Of85/zn/Of85/zo/Oj86Pzo/Oj86fzp/On86vzq/Or86vzr/Ov86/zs/Oz87Pzt/O387vzu/O787/zv/PD88Pzx/PH88fzy/PL88/zz/PT89Pz1/PX89vz2/Pf8+Pz4/Pn8+fz6/Pr8+/z8/Pz8/fz9/P78//z//AD9Af0B/QL9A/0E/QT9Bf0G/Qb9B/0I/Qn9Cf0K/Qv9DP0N/Q39Dv0P/RD9Ef0S/RL9E/0U/RX9Fv0X/Rj9Gf0Z/Rr9G/0c/R39Hv0f/SD9If0i/SP9JP0l/Sb9J/0o/Sn9Kv0r/Sz9Lf0u/S/9MP0x/TL9NP01/Tb9N/04/Tn9Ov07/Tz9Pv0//UD9Qf1C/UP9Rf1G/Uf9SP1J/Uv9TP1N/U79UP1R/VL9U/1V/Vb9V/1Y/Vr9W/1c/V79X/1g/WL9Y/1k/Wb9Z/1o/Wr9a/1s/W79b/1x/XL9c/11/Xb9eP15/Xr9fP19/X/9gP2C/YP9hP2G/Yf9if2K/Yz9jf2P/ZD9kv2T/ZX9lv2Y/Zn9m/2c/Z79n/2h/aL9pP2m/af9qf2q/az9rf2v/bD9sv20/bX9t/24/br9vP29/b/9wP3C/cT9xf3H/cn9yv3M/c39z/3R/dL91P3W/df92f3b/dz93v3g/eH94/3l/eb96P3q/ev97f3v/fD98v30/fX99/35/fr9/P3+/QD+Af4D/gX+Bv4I/gr+DP4N/g/+Ef4S/hT+Fv4Y/hn+G/4d/h7+IP4i/iT+Jf4n/in+Kv4s/i7+MP4x/jP+Nf43/jj+Ov48/j7+P/5B/kP+RP5G/kj+Sv5L/k3+T/5R/lL+VP5W/lf+Wf5b/l3+Xv5g/mL+ZP5l/mf+af5q/mz+bv5w/nH+c/51/nb+eP56/nv+ff5//oH+gv6E/ob+h/6J/ov+jP6O/pD+kv6T/pX+l/6Y/pr+nP6d/p/+of6i/qT+pv6n/qn+qv6s/q7+r/6x/rP+tP62/rj+uf67/rz+vv7A/sH+w/7E/sb+yP7J/sv+zP7O/s/+0f7T/tT+1v7X/tn+2v7c/t3+3/7h/uL+5P7l/uf+6P7q/uv+7f7u/vD+8f7z/vT+9v73/vj++v77/v3+/v4A/wH/A/8E/wX/B/8I/wr/C/8M/w7/D/8R/xL/E/8V/xb/F/8Z/xr/G/8d/x7/H/8h/yL/I/8l/yb/J/8p/yr/K/8s/y7/L/8w/zH/M/80/zX/Nv84/zn/Ov87/zz/Pf8//0D/Qf9C/0P/RP9G/0f/SP9J/0r/S/9M/03/Tv9Q/1H/Uv9T/1T/Vf9W/1f/WP9Z/1r/W/9c/13/Xv9f/2D/Yf9i/2P/ZP9l/2b/Z/9n/2j/af9q/2v/bP9t/27/b/9v/3D/cf9y/3P/dP90/3X/dv93/3j/eP95/3r/e/97/3z/ff9+/37/f/+A/4D/gf+C/4L/g/+E/4T/hf+G/4b/h/+H/4j/if+J/4r/iv+L/4z/jP+N/43/jv+O/4//j/+Q/5D/kf+R/5L/kv+T/5P/k/+U/5T/lf+V/5X/lv+W/5f/l/+X/5j/mP+Y/5n/mf+Z/5r/mv+a/5r/m/+b/5v/nP+c/5z/nP+c/53/nf+d/53/nf+e/57/nv+e/57/nv+e/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+f/5//n/+e/57/nv+e/57/nv+e/53/nf+d/53/nf+c/5z/nP+c/5z/m/+b/5v/m/+a/5r/mv+Z/5n/mf+Z/5j/mP+Y/5f/l/+X/5b/lv+W/5X/lf+U/5T/lP+T/5P/kv+S/5L/kf+R/5D/kP+P/4//jv+O/43/jf+M/4z/i/+L/4r/iv+J/4n/iP+I/4f/hv+G/4X/hf+E/4T/g/+C/4L/gf+B/4D/f/9//37/ff99/3z/e/97/3r/ef95/3j/d/93/3b/df90/3T/c/9y/3L/cf9w/2//b/9u/23/bP9s/2v/av9p/2j/aP9n/2b/Zf9k/2T/Y/9i/2H/YP9f/1//Xv9d/1z/W/9a/1r/Wf9Y/1f/Vv9V/1T/U/9T/1L/Uf9Q/0//Tv9N/0z/S/9K/0n/Sf9I/0f/Rv9F/0T/Q/9C/0H/QP8//z7/Pf88/zv/Ov85/zj/OP83/zb/Nf80/zP/Mv8x/zD/L/8u/y3/LP8r/yr/Kf8o/yf/Jv8l/yT/I/8i/yH/IP8f/x7/Hf8c/xv/Gv8Z/xj/F/8W/xX/FP8T/xL/Ef8Q/w7/Df8M/wv/Cv8J/wj/B/8G/wX/BP8D/wL/Af8A///+/v79/vz++/76/vn++P73/vb+9f70/vP+8v7x/vD+7/7u/u3+7P7r/ur+6f7o/uf+5v7l/uT+4/7i/uH+4P7f/t7+3f7c/tv+2v7Z/tj+1/7W/tX+1P7T/tL+0f7Q/s/+zv7N/sz+y/7K/sn+yP7H/sb+xv7F/sT+w/7C/sH+wP6//r7+vf68/rv+uv66/rn+uP63/rb+tf60/rP+sv6y/rH+sP6v/q7+rf6s/qz+q/6q/qn+qP6n/qf+pv6l/qT+o/6j/qL+of6g/p/+n/6e/p3+nP6c/pv+mv6Z/pn+mP6X/pb+lv6V/pT+k/6T/pL+kf6R/pD+j/6P/o7+jf6N/oz+i/6L/or+if6J/oj+iP6H/ob+hv6F/oX+hP6D/oP+gv6C/oH+gf6A/oD+f/5//n7+ff59/nz+fP58/nv+e/56/nr+ef55/nj+eP53/nf+d/52/nb+df51/nX+dP50/nP+c/5z/nL+cv5y/nH+cf5x/nH+cP5w/nD+b/5v/m/+b/5u/m7+bv5u/m3+bf5t/m3+bf5s/mz+bP5s/mz+bP5s/mv+a/5r/mv+a/5r/mv+a/5r/mv+av5q/mr+av5q/mr+av5q/mr+av5q/mr+av5q/mr+a/5r/mv+a/5r/mv+a/5r/mv+a/5s/mz+bP5s/mz+bP5t/m3+bf5t/m3+bv5u/m7+bv5v/m/+b/5v/nD+cP5w/nH+cf5x/nH+cv5y/nP+c/5z/nT+dP50/nX+df52/nb+d/53/nf+eP54/nn+ef56/nr+e/57/nz+fP59/n7+fv5//n/+gP6A/oH+gv6C/oP+g/6E/oX+hf6G/of+h/6I/on+if6K/ov+jP6M/o3+jv6P/o/+kP6R/pL+kv6T/pT+lf6W/pf+l/6Y/pn+mv6b/pz+nf6d/p7+n/6g/qH+ov6j/qT+pf6m/qf+qP6p/qr+q/6s/q3+rv6v/rD+sf6y/rP+tP61/rb+t/64/rr+u/68/r3+vv6//sD+wf7D/sT+xf7G/sf+yf7K/sv+zP7N/s/+0P7R/tL+1P7V/tb+1/7Z/tr+2/7d/t7+3/7g/uL+4/7k/ub+5/7o/ur+6/7t/u7+7/7x/vL+9P71/vb++P75/vv+/P7+/v/+AP8C/wP/Bf8G/wj/Cf8L/wz/Dv8P/xH/Ev8U/xX/F/8Z/xr/HP8d/x//IP8i/yT/Jf8n/yj/Kv8s/y3/L/8w/zL/NP81/zf/Of86/zz/Pv8//0H/Q/9E/0b/SP9J/0v/Tf9O/1D/Uv9T/1X/V/9Z/1r/XP9e/2D/Yf9j/2X/Z/9o/2r/bP9u/2//cf9z/3X/d/94/3r/fP9+/3//gf+D/4X/h/+J/4r/jP+O/5D/kv+T/5X/l/+Z/5v/nf+e/6D/ov+k/6b/qP+q/6v/rf+v/7H/s/+1/7f/uf+6/7z/vv/A/8L/xP/G/8j/yf/L/83/z//R/9P/1f/X/9n/2v/c/97/4P/i/+T/5v/o/+r/7P/t/+//8f/z//X/9//5//v//f///w==")
+format = 1
+loop_mode = 1
+loop_end = 8000
+mix_rate = 8000
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2nhhm"]
+render_priority = 0
+shader = ExtResource("1_osmab")
+shader_parameter/shallow_color = Color(0.18, 0.62, 0.65, 0.82)
+shader_parameter/deep_color = Color(0.08, 0.3, 0.42, 0.92)
+shader_parameter/wave_speed = Vector2(0.035, 0.018)
+shader_parameter/wave_scale = 0.16
+shader_parameter/flow_direction = Vector2(1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jxdn1"]
+size = Vector2(90, 90)
+subdivide_width = 48
+subdivide_depth = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0c5l0"]
+albedo_color = Color(0.9490196, 0.4117647, 0.34117648, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_4w7cg"]
+radius = 0.16
+height = 0.32
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b6rn8"]
+albedo_color = Color(0.95686275, 0.9372549, 0.8862745, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_8eaol"]
+radius = 0.16
+height = 0.32
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Resource" id="Resource_0fr1s"]
+script = ExtResource("3_2nhhm")
+id = &"lake_calm"
+bpm = 30
+min_wait_us = 10000000
+max_wait_us = 25000000
+fish_weights = {&"catfish": 0.2, &"crucian_carp": 0.5, &"snakehead": 0.1, &"stream_trout": 0.2}
+wave_scale = 0.14
+flow_direction = Vector2(0.9, 0.15)
+fog_density = 0.008
+ambience_volume_db = -14.0
+
+[sub_resource type="Resource" id="Resource_yx6ai"]
+script = ExtResource("3_2nhhm")
+id = &"river_breeze"
+priority = 1
+bpm = 50
+min_wait_us = 10000000
+max_wait_us = 25000000
+fish_weights = {&"catfish": 0.2, &"crucian_carp": 0.1, &"snakehead": 0.4, &"stream_trout": 0.3}
+water_color = Color(0.19215687, 0.37254903, 0.45490196, 1)
+wave_speed = Vector2(0.065, 0.028)
+wave_scale = 0.22
+flow_direction = Vector2(0.25, 1)
+fog_density = 0.018
+ambience_volume_db = -11.0
+ambient_light_color = Color(0.7137255, 0.83137256, 0.87058824, 1)
+ambient_light_energy = 0.62
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4lbcs"]
+size = Vector3(1.4, 0.45, 3.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_osdt2"]
+albedo_color = Color(0.72156864, 0.42745098, 0.21568628, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_o6t70"]
+size = Vector3(1.35, 0.32, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7enxf"]
+albedo_color = Color(0.3647059, 0.22352941, 0.14901961, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_evcie"]
+size = Vector3(0.9, 0.16, 2.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vld4"]
+albedo_color = Color(0.8627451, 0.54509807, 0.27450982, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dtptt"]
+top_radius = 0.025
+bottom_radius = 0.045
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21273"]
+albedo_color = Color(0.23921569, 0.16470589, 0.14117648, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5t8i2"]
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.34
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jp8kr"]
+size = Vector3(0.3, 0.3, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6c1js"]
+albedo_color = Color(0.29411766, 0.5137255, 0.6509804, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tdsk1"]
+top_radius = 0.025
+bottom_radius = 0.045
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cggy"]
+albedo_color = Color(0.23921569, 0.16470589, 0.14117648, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k0t4w"]
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.34
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sknvv"]
+size = Vector3(0.3, 0.3, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iices"]
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(0.035, 0.045, 0.065, 0.42)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_a7q4s"]
+size = Vector3(1, 1.25, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_droap"]
+albedo_color = Color(0.9647059, 0.72156864, 0.2901961, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_jfcfb"]
+size = Vector3(0.72, 0.08, 0.035)
+
+[sub_resource type="PackedScene" id="PackedScene_syei0"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("RhythmCard", "script", "animated_root_path", "rest_visual_path", "tap_visual_path", "double_visual_path", "triple_visual_path", "hold_visual_path", "hold_fill_path", "color_target_paths", "Node3D", "Animated", "Panel", "material_override", "mesh", "MeshInstance3D", "Rest", "Symbol", "transform", "modulate", "outline_modulate", "text", "font_size", "outline_size", "Label3D", "Tap", "Double", "Triple", "Hold", "HoldFill", "Fill"),
+"node_count": 15,
+"node_ids": PackedInt32Array(1603187542, 855013264, 1829833609, 961978411, 2003171842, 1087194461, 929303038, 417923624, 1022269011, 783622674, 972647408, 793587422, 1439206252, 1208310080, 1931395370),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 10, 0, -1, 9, 1, 0, 2, 1, 3, 2, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 0, 0, 0, 10, 11, -1, 0, 0, 1, 0, 15, 12, -1, 2, 13, 9, 14, 10, 0, 1, 0, 10, 16, -1, 0, 0, 3, 0, 24, 17, -1, 6, 18, 11, 19, 12, 20, 13, 21, 14, 22, 15, 23, 16, 0, 1, 0, 10, 25, -1, 0, 0, 5, 0, 24, 17, -1, 6, 18, 11, 19, 12, 20, 13, 21, 17, 22, 15, 23, 16, 0, 1, 0, 10, 26, -1, 0, 0, 7, 0, 24, 17, -1, 6, 18, 11, 19, 12, 20, 13, 21, 18, 22, 15, 23, 16, 0, 1, 0, 10, 27, -1, 0, 0, 9, 0, 24, 17, -1, 6, 18, 11, 19, 12, 20, 13, 21, 19, 22, 15, 23, 16, 0, 1, 0, 10, 28, -1, 0, 0, 11, 0, 24, 17, -1, 6, 18, 11, 19, 12, 20, 13, 21, 20, 22, 15, 23, 16, 0, 1, 0, 10, 29, -1, 1, 18, 21, 0, 13, 0, 15, 30, -1, 2, 13, 22, 14, 23, 0),
+"variants": [ExtResource("8_8eaol"), NodePath("Animated"), NodePath("Animated/Rest"), NodePath("Animated/Tap"), NodePath("Animated/Double"), NodePath("Animated/Triple"), NodePath("Animated/Hold"), NodePath("Animated/HoldFill"), Array[NodePath]([NodePath("Animated/Panel")]), SubResource("StandardMaterial3D_iices"), SubResource("BoxMesh_a7q4s"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.055), Color(0.972549, 0.9529412, 0.8745098, 1), Color(0.07058824, 0.08627451, 0.1254902, 1), "○", 96, 14, "X", "XX", "XXX", "▬", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0.06), SubResource("StandardMaterial3D_droap"), SubResource("BoxMesh_jfcfb")],
+"version": 3
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kd13s"]
+albedo_color = Color(0.9764706, 0.8392157, 0.36078432, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_wuasc"]
+radius = 0.075
+height = 0.15
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jv0gn"]
+transparency = 1
+albedo_color = Color(0.08, 0.1, 0.13, 0.65)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_pyeq5"]
+size = Vector3(3.2, 0.08, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jiqog"]
+albedo_color = Color(0.9647059, 0.72156864, 0.2901961, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_wryuf"]
+radius = 0.12
+height = 0.24
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5v0ll"]
+albedo_color = Color(0.9411765, 0.6627451, 0.5294118, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_3rrdq"]
+radius = 0.22
+height = 0.44
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj6f5"]
+albedo_color = Color(0.9411765, 0.6627451, 0.5294118, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_wp76s"]
+radius = 0.22
+height = 0.44
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7x1fy"]
+albedo_color = Color(0.38431373, 0.8392157, 0.6784314, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_0c3v7"]
+radius = 0.34
+height = 0.68
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eoeim"]
+albedo_color = Color(0.46666667, 0.6627451, 0.8666667, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_l28fy"]
+radius = 0.34
+height = 0.68
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6anf"]
+albedo_color = Color(0.8745098, 0.47058824, 0.43529412, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="SphereMesh_cukur"]
+radius = 0.34
+height = 0.68
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_yjrv2"]
+
+[node name="FishingWorldSlice" type="Node3D" unique_id=2129448793]
+
+[node name="World" type="Node3D" parent="." unique_id=383977489]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=2127742381]
+environment = SubResource("Environment_osmab")
+
+[node name="Sun" type="DirectionalLight3D" parent="World" unique_id=1827868671]
+transform = Transform3D(0.88294756, 0.36994863, -0.2890356, 0, 0.6156615, 0.7880107, 0.46947157, -0.6957722, 0.5435968, 0, 0, 0)
+light_color = Color(1, 0.8784314, 0.6509804, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Ambience" type="AudioStreamPlayer" parent="World" unique_id=1245514270]
+stream = SubResource("AudioStreamWAV_ndeye")
+autoplay = true
+
+[node name="Water" type="MeshInstance3D" parent="World" unique_id=385860268]
+material_override = SubResource("ShaderMaterial_2nhhm")
+mesh = SubResource("PlaneMesh_jxdn1")
+
+[node name="Float" type="Node3D" parent="World" unique_id=1413691927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -7.5)
+visible = false
+
+[node name="Top" type="MeshInstance3D" parent="World/Float" unique_id=1915666232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_0c5l0")
+mesh = SubResource("SphereMesh_4w7cg")
+
+[node name="Bottom" type="MeshInstance3D" parent="World/Float" unique_id=41152130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+material_override = SubResource("StandardMaterial3D_b6rn8")
+mesh = SubResource("SphereMesh_8eaol")
+
+[node name="LakeZone" type="Node3D" parent="World" unique_id=1014296147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+script = ExtResource("2_ndeye")
+profile = SubResource("Resource_0fr1s")
+inner_radius = 8.0
+outer_radius = 34.0
+
+[node name="RiverZone" type="Node3D" parent="World" unique_id=1767469873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+script = ExtResource("2_ndeye")
+profile = SubResource("Resource_yx6ai")
+inner_radius = 8.0
+outer_radius = 34.0
+
+[node name="EnvironmentBlend" type="Node" parent="World" unique_id=913873904]
+script = ExtResource("4_jxdn1")
+sample_target_path = NodePath("../../Canoe")
+zone_paths = Array[NodePath]([NodePath("../LakeZone"), NodePath("../RiverZone")])
+water_mesh_paths = Array[NodePath]([NodePath("../Water")])
+world_environment_path = NodePath("../WorldEnvironment")
+ambience_player_path = NodePath("../Ambience")
+
+[node name="Canoe" type="CharacterBody3D" parent="." unique_id=729835231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Canoe" unique_id=405395103]
+shape = SubResource("BoxShape3D_4lbcs")
+
+[node name="Bow" type="MeshInstance3D" parent="Canoe" unique_id=687070883]
+material_override = SubResource("StandardMaterial3D_osdt2")
+mesh = SubResource("BoxMesh_o6t70")
+
+[node name="Inner" type="MeshInstance3D" parent="Canoe" unique_id=604341052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_7enxf")
+mesh = SubResource("BoxMesh_evcie")
+
+[node name="CameraRig" type="Node3D" parent="Canoe" unique_id=1980638812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.65)
+
+[node name="Camera3D" type="Camera3D" parent="Canoe/CameraRig" unique_id=1862816461]
+current = true
+fov = 68.0
+
+[node name="FishingViewFollower" type="RemoteTransform3D" parent="Canoe/CameraRig" unique_id=553516104]
+remote_path = NodePath("../../../Fishing")
+
+[node name="Controller" type="Node" parent="Canoe" unique_id=777965075]
+script = ExtResource("5_0c5l0")
+body_path = NodePath("..")
+
+[node name="Rods" type="Node3D" parent="Canoe" unique_id=1145353267]
+
+[node name="Steady" type="Area3D" parent="Canoe/Rods" unique_id=88487452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.48, -0.25)
+script = ExtResource("6_4w7cg")
+rod_id = &"steady"
+visual_root_path = NodePath("Visual")
+
+[node name="Visual" type="Node3D" parent="Canoe/Rods/Steady" unique_id=2076707012]
+
+[node name="Shaft" type="MeshInstance3D" parent="Canoe/Rods/Steady/Visual" unique_id=1132953984]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, -0.95105654, 0, 0.95105654, 0.30901697, 0, 0, -0.62)
+material_override = SubResource("StandardMaterial3D_3vld4")
+mesh = SubResource("CylinderMesh_dtptt")
+
+[node name="Grip" type="MeshInstance3D" parent="Canoe/Rods/Steady/Visual" unique_id=1058343651]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, -0.95105654, 0, 0.95105654, 0.30901697, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_21273")
+mesh = SubResource("CylinderMesh_5t8i2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Canoe/Rods/Steady" unique_id=1189394438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+shape = SubResource("BoxShape3D_jp8kr")
+
+[node name="Responsive" type="Area3D" parent="Canoe/Rods" unique_id=1222870714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.48, -0.25)
+script = ExtResource("6_4w7cg")
+rod_id = &"responsive"
+visual_root_path = NodePath("Visual")
+
+[node name="Visual" type="Node3D" parent="Canoe/Rods/Responsive" unique_id=598678128]
+
+[node name="Shaft" type="MeshInstance3D" parent="Canoe/Rods/Responsive/Visual" unique_id=275742894]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, -0.95105654, 0, 0.95105654, 0.30901697, 0, 0, -0.62)
+material_override = SubResource("StandardMaterial3D_6c1js")
+mesh = SubResource("CylinderMesh_tdsk1")
+
+[node name="Grip" type="MeshInstance3D" parent="Canoe/Rods/Responsive/Visual" unique_id=1911152904]
+transform = Transform3D(1, 0, 0, 0, 0.30901697, -0.95105654, 0, 0.95105654, 0.30901697, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8cggy")
+mesh = SubResource("CylinderMesh_k0t4w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Canoe/Rods/Responsive" unique_id=415057051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+shape = SubResource("BoxShape3D_sknvv")
+
+[node name="Fishing" type="Node3D" parent="." unique_id=374029498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.65)
+
+[node name="CardRail" type="Node3D" parent="Fishing" unique_id=794293568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, -2.15)
+script = ExtResource("7_b6rn8")
+card_scene = SubResource("PackedScene_syei0")
+cursor_path = NodePath("Cursor")
+
+[node name="Cursor" type="MeshInstance3D" parent="Fishing/CardRail" unique_id=1814674472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+material_override = SubResource("StandardMaterial3D_kd13s")
+mesh = SubResource("SphereMesh_wuasc")
+
+[node name="TensionMeter" type="Node3D" parent="Fishing" unique_id=1203699143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -2.05)
+script = ExtResource("9_0fr1s")
+marker_path = NodePath("Marker")
+travel_distance = 1.45
+
+[node name="Track" type="MeshInstance3D" parent="Fishing/TensionMeter" unique_id=1811289672]
+material_override = SubResource("StandardMaterial3D_jv0gn")
+mesh = SubResource("BoxMesh_pyeq5")
+
+[node name="Marker" type="MeshInstance3D" parent="Fishing/TensionMeter" unique_id=936175940]
+material_override = SubResource("StandardMaterial3D_jiqog")
+mesh = SubResource("SphereMesh_wryuf")
+
+[node name="Hands" type="Node3D" parent="Fishing" unique_id=1236839341]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, -0.78, -1.15)
+visible = false
+
+[node name="LeftHand" type="Node3D" parent="Fishing/Hands" unique_id=909381079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0, 0)
+
+[node name="Palm" type="MeshInstance3D" parent="Fishing/Hands/LeftHand" unique_id=554148457]
+transform = Transform3D(1.25, 0, 0, 0, 0.8, 0, 0, 0, 0.72, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_5v0ll")
+mesh = SubResource("SphereMesh_3rrdq")
+
+[node name="RightHand" type="Node3D" parent="Fishing/Hands" unique_id=1071162586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0, 0)
+
+[node name="Palm" type="MeshInstance3D" parent="Fishing/Hands/RightHand" unique_id=96945485]
+transform = Transform3D(1.25, 0, 0, 0, 0.8, 0, 0, 0, 0.72, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_uj6f5")
+mesh = SubResource("SphereMesh_wp76s")
+
+[node name="RodMount" type="Node3D" parent="Fishing" unique_id=1832702749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.55, -1)
+
+[node name="RodTip" type="Node3D" parent="Fishing/RodMount" unique_id=1836313085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -2.4)
+
+[node name="Caught" type="Node3D" parent="Fishing" unique_id=1150432658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.85)
+visible = false
+
+[node name="Burst" type="MeshInstance3D" parent="Fishing/Caught" unique_id=1655800113]
+visible = false
+material_override = SubResource("StandardMaterial3D_7x1fy")
+mesh = SubResource("SphereMesh_0c3v7")
+
+[node name="ModelHost" type="Node3D" parent="Fishing/Caught"]
+script = ExtResource("16_fish_host")
+catalog = ExtResource("18_fish_catalog")
+model_container_path = NodePath("ModelContainer")
+auto_refresh_on_ready = false
+
+[node name="ModelContainer" type="Node3D" parent="Fishing/Caught/ModelHost"]
+scale = Vector3(0.32, 0.32, 0.32)
+
+[node name="Weight" type="Label3D" parent="Fishing/Caught"]
+position = Vector3(0, 0.72, 0)
+pixel_size = 0.0035
+outline_size = 8
+font_size = 34
+
+[node name="Price" type="Label3D" parent="Fishing/Caught"]
+position = Vector3(0, -0.72, 0)
+no_depth_test = true
+render_priority = 10
+pixel_size = 0.0035
+outline_size = 8
+font_size = 34
+
+[node name="ResultPresenter" type="Node" parent="Fishing/Caught"]
+script = ExtResource("17_caught_presenter")
+model_host_path = NodePath("../ModelHost")
+weight_label_path = NodePath("../Weight")
+price_label_path = NodePath("../Price")
+
+[node name="Recalled" type="Node3D" parent="Fishing" unique_id=1618795928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.85)
+visible = false
+
+[node name="Burst" type="MeshInstance3D" parent="Fishing/Recalled" unique_id=1803011845]
+material_override = SubResource("StandardMaterial3D_eoeim")
+mesh = SubResource("SphereMesh_l28fy")
+
+[node name="Escaped" type="Node3D" parent="Fishing" unique_id=108877560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.85)
+visible = false
+
+[node name="Burst" type="MeshInstance3D" parent="Fishing/Escaped" unique_id=1589960389]
+material_override = SubResource("StandardMaterial3D_v6anf")
+mesh = SubResource("SphereMesh_cukur")
+
+[node name="HookedLabel" type="Label3D" parent="Fishing" unique_id=1336048952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -1.75)
+visible = false
+modulate = Color(1, 0.827451, 0.3019608, 1)
+text = "上钩啦！"
+font_size = 112
+outline_size = 22
+
+[node name="OutcomeLabel" type="Label3D" parent="Fishing" unique_id=1141666892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8)
+visible = false
+font_size = 64
+
+[node name="Rig" type="Node3D" parent="Fishing" unique_id=1025005528]
+script = ExtResource("10_yx6ai")
+camera_path = NodePath("../../Canoe/CameraRig/Camera3D")
+hands_root_path = NodePath("../Hands")
+rod_mount_path = NodePath("../RodMount")
+card_rail_path = NodePath("../CardRail")
+tension_meter_path = NodePath("../TensionMeter")
+caught_root_path = NodePath("../Caught")
+recalled_root_path = NodePath("../Recalled")
+escaped_root_path = NodePath("../Escaped")
+
+[node name="Line" type="MeshInstance3D" parent="Fishing" unique_id=254757604]
+visible = false
+mesh = SubResource("ImmediateMesh_yjrv2")
+script = ExtResource("11_4lbcs")
+rod_tip_path = NodePath("../RodMount/RodTip")
+float_path = NodePath("../../World/Float")
+
+[node name="AudioGuide" type="Node" parent="Fishing" unique_id=961321729]
+script = ExtResource("12_osdt2")
+
+[node name="Presenter" type="Node" parent="Fishing" unique_id=2037628624]
+script = ExtResource("13_o6t70")
+card_rail_path = NodePath("../CardRail")
+audio_guide_path = NodePath("../AudioGuide")
+hooked_label_path = NodePath("../HookedLabel")
+tension_meter_path = NodePath("../TensionMeter")
+first_person_rig_path = NodePath("../Rig")
+float_path = NodePath("../../World/Float")
+caught_result_path = NodePath("../Caught")
+caught_result_presenter_path = NodePath("../Caught/ResultPresenter")
+recalled_result_path = NodePath("../Recalled")
+escaped_result_path = NodePath("../Escaped")
+outcome_label_path = NodePath("../OutcomeLabel")
+external_world_beat_audio = true
+
+[node name="Runtime" type="Node" parent="." unique_id=578394628]
+
+[node name="Content" type="Node" parent="Runtime" unique_id=1948011494]
+script = ExtResource("14_7enxf")
+
+[node name="WorldController" type="Node" parent="Runtime" unique_id=972348531]
+script = ExtResource("15_evcie")
+canoe_path = NodePath("../../Canoe/Controller")
+environment_blend_path = NodePath("../../World/EnvironmentBlend")
+presenter_path = NodePath("../../Fishing/Presenter")
+first_person_rig_path = NodePath("../../Fishing/Rig")
+content_provider_path = NodePath("../Content")
+rod_paths = Array[NodePath]([NodePath("../../Canoe/Rods/Steady"), NodePath("../../Canoe/Rods/Responsive")])
